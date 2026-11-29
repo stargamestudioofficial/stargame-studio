@@ -7,6 +7,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AnimationsRouteImport } from './routes/animations'
 import { Route as ArtistsRouteImport } from './routes/artists'
 import { Route as ArtworkRouteImport } from './routes/artwork'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -16,14 +17,17 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as InboxRouteImport } from './routes/inbox'
 import { Route as InvestorsRouteImport } from './routes/investors'
+import { Route as LegalRouteImport } from './routes/legal'
 import { Route as PayRouteImport } from './routes/pay'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RolesRouteImport } from './routes/roles'
 import { Route as WhyHumanArtRouteImport } from './routes/why-human-art'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
 const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
 const AboutRoute = AboutRouteImport.update({ id: '/about', path: '/about', getParentRoute: () => rootRouteImport } as any)
+const AnimationsRoute = AnimationsRouteImport.update({ id: '/animations', path: '/animations', getParentRoute: () => rootRouteImport } as any)
 const ArtistsRoute = ArtistsRouteImport.update({ id: '/artists', path: '/artists', getParentRoute: () => rootRouteImport } as any)
 const ArtworkRoute = ArtworkRouteImport.update({ id: '/artwork', path: '/artwork', getParentRoute: () => rootRouteImport } as any)
 const AuthRoute = AuthRouteImport.update({ id: '/auth', path: '/auth', getParentRoute: () => rootRouteImport } as any)
@@ -33,8 +37,10 @@ const FaqRoute = FaqRouteImport.update({ id: '/faq', path: '/faq', getParentRout
 const FeedRoute = FeedRouteImport.update({ id: '/feed', path: '/feed', getParentRoute: () => rootRouteImport } as any)
 const InboxRoute = InboxRouteImport.update({ id: '/inbox', path: '/inbox', getParentRoute: () => rootRouteImport } as any)
 const InvestorsRoute = InvestorsRouteImport.update({ id: '/investors', path: '/investors', getParentRoute: () => rootRouteImport } as any)
+const LegalRoute = LegalRouteImport.update({ id: '/legal', path: '/legal', getParentRoute: () => rootRouteImport } as any)
 const PayRoute = PayRouteImport.update({ id: '/pay', path: '/pay', getParentRoute: () => rootRouteImport } as any)
 const ProfileRoute = ProfileRouteImport.update({ id: '/profile', path: '/profile', getParentRoute: () => rootRouteImport } as any)
+const RolesRoute = RolesRouteImport.update({ id: '/roles', path: '/roles', getParentRoute: () => rootRouteImport } as any)
 const WhyHumanArtRoute = WhyHumanArtRouteImport.update({ id: '/why-human-art', path: '/why-human-art', getParentRoute: () => rootRouteImport } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({ id: '/services/', path: '/services/', getParentRoute: () => rootRouteImport } as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({ id: '/services/$slug', path: '/services/$slug', getParentRoute: () => rootRouteImport } as any)
@@ -42,6 +48,7 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({ id: '/services/$slug'
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/animations': typeof AnimationsRoute
   '/artists': typeof ArtistsRoute
   '/artwork': typeof ArtworkRoute
   '/auth': typeof AuthRoute
@@ -51,8 +58,10 @@ export interface FileRoutesByFullPath {
   '/feed': typeof FeedRoute
   '/inbox': typeof InboxRoute
   '/investors': typeof InvestorsRoute
+  '/legal': typeof LegalRoute
   '/pay': typeof PayRoute
   '/profile': typeof ProfileRoute
+  '/roles': typeof RolesRoute
   '/why-human-art': typeof WhyHumanArtRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
@@ -60,6 +69,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/animations': typeof AnimationsRoute
   '/artists': typeof ArtistsRoute
   '/artwork': typeof ArtworkRoute
   '/auth': typeof AuthRoute
@@ -69,8 +79,10 @@ export interface FileRoutesByTo {
   '/feed': typeof FeedRoute
   '/inbox': typeof InboxRoute
   '/investors': typeof InvestorsRoute
+  '/legal': typeof LegalRoute
   '/pay': typeof PayRoute
   '/profile': typeof ProfileRoute
+  '/roles': typeof RolesRoute
   '/why-human-art': typeof WhyHumanArtRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
@@ -79,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/animations': typeof AnimationsRoute
   '/artists': typeof ArtistsRoute
   '/artwork': typeof ArtworkRoute
   '/auth': typeof AuthRoute
@@ -88,23 +101,26 @@ export interface FileRoutesById {
   '/feed': typeof FeedRoute
   '/inbox': typeof InboxRoute
   '/investors': typeof InvestorsRoute
+  '/legal': typeof LegalRoute
   '/pay': typeof PayRoute
   '/profile': typeof ProfileRoute
+  '/roles': typeof RolesRoute
   '/why-human-art': typeof WhyHumanArtRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/artists' | '/artwork' | '/auth' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/pay' | '/profile' | '/why-human-art' | '/services/$slug' | '/services/'
+  fullPaths: '/' | '/about' | '/animations' | '/artists' | '/artwork' | '/auth' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/why-human-art' | '/services/$slug' | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/artists' | '/artwork' | '/auth' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/pay' | '/profile' | '/why-human-art' | '/services/$slug' | '/services'
-  id: '__root__' | '/' | '/about' | '/artists' | '/artwork' | '/auth' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/pay' | '/profile' | '/why-human-art' | '/services/$slug' | '/services/'
+  to: '/' | '/about' | '/animations' | '/artists' | '/artwork' | '/auth' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/why-human-art' | '/services/$slug' | '/services'
+  id: '__root__' | '/' | '/about' | '/animations' | '/artists' | '/artwork' | '/auth' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/why-human-art' | '/services/$slug' | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AnimationsRoute: typeof AnimationsRoute
   ArtistsRoute: typeof ArtistsRoute
   ArtworkRoute: typeof ArtworkRoute
   AuthRoute: typeof AuthRoute
@@ -114,8 +130,10 @@ export interface RootRouteChildren {
   FeedRoute: typeof FeedRoute
   InboxRoute: typeof InboxRoute
   InvestorsRoute: typeof InvestorsRoute
+  LegalRoute: typeof LegalRoute
   PayRoute: typeof PayRoute
   ProfileRoute: typeof ProfileRoute
+  RolesRoute: typeof RolesRoute
   WhyHumanArtRoute: typeof WhyHumanArtRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -125,6 +143,7 @@ declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/': { id: '/'; path: '/'; fullPath: '/'; preLoaderRoute: typeof IndexRouteImport; parentRoute: typeof rootRouteImport }
     '/about': { id: '/about'; path: '/about'; fullPath: '/about'; preLoaderRoute: typeof AboutRouteImport; parentRoute: typeof rootRouteImport }
+    '/animations': { id: '/animations'; path: '/animations'; fullPath: '/animations'; preLoaderRoute: typeof AnimationsRouteImport; parentRoute: typeof rootRouteImport }
     '/artists': { id: '/artists'; path: '/artists'; fullPath: '/artists'; preLoaderRoute: typeof ArtistsRouteImport; parentRoute: typeof rootRouteImport }
     '/artwork': { id: '/artwork'; path: '/artwork'; fullPath: '/artwork'; preLoaderRoute: typeof ArtworkRouteImport; parentRoute: typeof rootRouteImport }
     '/auth': { id: '/auth'; path: '/auth'; fullPath: '/auth'; preLoaderRoute: typeof AuthRouteImport; parentRoute: typeof rootRouteImport }
@@ -134,8 +153,10 @@ declare module '@tanstack/react-router' {
     '/feed': { id: '/feed'; path: '/feed'; fullPath: '/feed'; preLoaderRoute: typeof FeedRouteImport; parentRoute: typeof rootRouteImport }
     '/inbox': { id: '/inbox'; path: '/inbox'; fullPath: '/inbox'; preLoaderRoute: typeof InboxRouteImport; parentRoute: typeof rootRouteImport }
     '/investors': { id: '/investors'; path: '/investors'; fullPath: '/investors'; preLoaderRoute: typeof InvestorsRouteImport; parentRoute: typeof rootRouteImport }
+    '/legal': { id: '/legal'; path: '/legal'; fullPath: '/legal'; preLoaderRoute: typeof LegalRouteImport; parentRoute: typeof rootRouteImport }
     '/pay': { id: '/pay'; path: '/pay'; fullPath: '/pay'; preLoaderRoute: typeof PayRouteImport; parentRoute: typeof rootRouteImport }
     '/profile': { id: '/profile'; path: '/profile'; fullPath: '/profile'; preLoaderRoute: typeof ProfileRouteImport; parentRoute: typeof rootRouteImport }
+    '/roles': { id: '/roles'; path: '/roles'; fullPath: '/roles'; preLoaderRoute: typeof RolesRouteImport; parentRoute: typeof rootRouteImport }
     '/why-human-art': { id: '/why-human-art'; path: '/why-human-art'; fullPath: '/why-human-art'; preLoaderRoute: typeof WhyHumanArtRouteImport; parentRoute: typeof rootRouteImport }
     '/services/': { id: '/services/'; path: '/services'; fullPath: '/services/'; preLoaderRoute: typeof ServicesIndexRouteImport; parentRoute: typeof rootRouteImport }
     '/services/$slug': { id: '/services/$slug'; path: '/services/$slug'; fullPath: '/services/$slug'; preLoaderRoute: typeof ServicesSlugRouteImport; parentRoute: typeof rootRouteImport }
@@ -145,6 +166,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute,
   AboutRoute,
+  AnimationsRoute,
   ArtistsRoute,
   ArtworkRoute,
   AuthRoute,
@@ -154,8 +176,10 @@ const rootRouteChildren: RootRouteChildren = {
   FeedRoute,
   InboxRoute,
   InvestorsRoute,
+  LegalRoute,
   PayRoute,
   ProfileRoute,
+  RolesRoute,
   WhyHumanArtRoute,
   ServicesSlugRoute,
   ServicesIndexRoute,
