@@ -42,6 +42,7 @@ function ArtistCarouselCard({
   const [index, setIndex] = useState(0);
   const safeIdx = index % items.length;
   const current = items[safeIdx];
+  if (!current) return null;
 
   const prev = () => setIndex((i) => (i - 1 + items.length) % items.length);
   const next = () => setIndex((i) => (i + 1) % items.length);

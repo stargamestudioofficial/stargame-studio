@@ -8,8 +8,8 @@ import type { FullArtworkItem } from "@/content/artworkCatalog";
  *   GOOGLE_DRIVE_API_KEY (kept private in Vercel Environment Variables), so your
  *   Drive folder stays staff-only while new or removed artwork updates live.
  */
-const MAIN_DRIVE_FOLDER_ID = process.env.SG_DRIVE_MAIN_FOLDER_ID || "1MgOCP8wJidUXNhBpYysVdISm0j72DEXQ";
-const CHARACTER_DRIVE_FOLDER_ID = process.env.SG_DRIVE_CHAR_FOLDER_ID || "18vAsN95LlolHpPkoX5d9i2zZ-fW9DUD-";
+const MAIN_DRIVE_FOLDER_ID = process.env["SG_DRIVE_MAIN_FOLDER_ID"] || "1MgOCP8wJidUXNhBpYysVdISm0j72DEXQ";
+const CHARACTER_DRIVE_FOLDER_ID = process.env["SG_DRIVE_CHAR_FOLDER_ID"] || "18vAsN95LlolHpPkoX5d9i2zZ-fW9DUD-";
 
 export const DRIVE_CHARACTER_SHEETS: FullArtworkItem[] = [
   { src: "https://lh3.googleusercontent.com/d/18e1Cf9WwIjmZsP09_EMA9WjAtABKCYuk=w1200", title: "Greta Muddle", artist: "Stargame Studio", project: "StarCity", former: false, alt: "Greta Muddle — StarCity" },
@@ -134,7 +134,7 @@ async function listDriveFolderViaApi(folderId: string, apiKey: string): Promise<
  * without ever exposing your Google Drive folder or edit links to visitors.
  */
 export const getLiveDriveArtwork = createServerFn({ method: "GET" }).handler(async () => {
-  const apiKey = process.env.GOOGLE_DRIVE_API_KEY?.trim();
+  const apiKey = process.env["GOOGLE_DRIVE_API_KEY"]?.trim();
   if (!apiKey) {
     return { items: [] as FullArtworkItem[], syncedAt: new Date().toISOString() };
   }
