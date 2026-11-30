@@ -95,8 +95,6 @@ export function IntroAndLoader({ routeKey, isHome }: { routeKey: string; isHome:
     };
   }, [routeKey]);
 
-  const activeFrame = MONTAGE_FRAMES[frameIdx] ?? MONTAGE_FRAMES[0]!;
-
   const skipIntro = () => {
     setPhase("fade");
     window.setTimeout(() => setShowIntro(false), 320);
@@ -117,14 +115,14 @@ export function IntroAndLoader({ routeKey, isHome }: { routeKey: string; isHome:
               <div className="relative h-56 w-80 overflow-hidden rounded-2xl border-2 border-primary/80 bg-[#16102b] shadow-[0_0_60px_rgba(250,204,21,0.35)] sm:h-72 sm:w-[460px]">
                 <img
                   key={frameIdx}
-                  src={activeFrame.src}
-                  alt={activeFrame.label}
+                  src={MONTAGE_FRAMES[frameIdx].src}
+                  alt={MONTAGE_FRAMES[frameIdx].label}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover scale-105 transition-transform duration-200"
                 />
               </div>
               <p className="sg-display mt-5 text-lg text-primary sm:text-xl">
-                {activeFrame.label}
+                {MONTAGE_FRAMES[frameIdx].label}
               </p>
             </div>
           ) : (

@@ -1,7 +1,5 @@
-/**
- * Consent-gated Google Analytics 4 (GA4) + Conversion Tracking + Lightweight A/B Helper.
- * Only loads GA4 after the visitor accepts analytics cookies (GDPR / UK GDPR / CCPA compliant).
- */
+// Google Analytics 4 (GA4) helper for Stargame Studio.
+// Set VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX in your environment / Lovable Secrets to enable live reporting.
 
 declare global {
   interface Window {
@@ -10,61 +8,48 @@ declare global {
   }
 }
 
-const COOKIE_KEY = "sg_cookie_consent_v1";
-const EXP_PREFIX = "sg_exp_";
+export const GA_MEASUREMENT_ID: string =
+  (typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_GA_MEASUREMENT_ID) || "";
 
-let gaInitialized = false;
+let initialized = false;
 
-export function hasAnalyticsConsent(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return window.localStorage.getItem(COOKIE_KEY) === "all";
-  } catch {
-    return false;
-  }
-}
+export function initGA4() {
+  if (typeof window === "undefined" || initialized || !GA_MEASUREMENT_ID) return;
+  initialized = true;
 
-export function initGA4(): void {
-  if (typeof window === "undefined" || gaInitialized) return;
-  const measurementId = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim();
-  if (!measurementId || !hasAnalyticsConsent()) return;
-
-  gaInitialized = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag(...args: unknown[]) {
     window.dataLayer?.push(args);
   };
   window.gtag("js", new Date());
-  window.gtag("config", measurementId, { anonymize_ip: true });
+  window.gtag("config", GA_MEASUREMENT_ID, {
+    send_page_view: false,
+    anonymize_ip: true,
+  });
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-  document.head.appendChild(script);
+  if (!document.getElementById("sg-ga4-script")) {
+    const script = document.createElement("script");
+    script.id = "sg-ga4-script";
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+    document.head.appendChild(script);
+  }
 }
 
-export function trackPageView(path: string): void {
-  if (typeof window === "undefined" || !hasAnalyticsConsent() || !window.gtag) return;
-  window.gtag("event", "page_view", { page_path: path });
+export function trackPageView(path: string, title?: string) {
+  if (typeof window === "undefined") return;
+  if (window.gtag && GA_MEASUREMENT_ID) {
+    window.gtag("event", "page_view", {
+      page_path: path,
+      page_title: title || document.title,
+      page_location: window.location.href,
+    });
+  }
 }
 
-export function trackEvent(name: string, params: Record<string, string | number | boolean> = {}): void {
-  if (typeof window === "undefined" || !hasAnalyticsConsent() || !window.gtag) return;
-  window.gtag("event", name, params);
-}
-
-/** Deterministic sticky 50/50 A/B experiment bucket per visitor for CRO testing */
-export function getExperimentVariant(experimentName: string): "A" | "B" {
-  if (typeof window === "undefined") return "A";
-  const key = `${EXP_PREFIX}${experimentName}`;
-  try {
-    const existing = window.localStorage.getItem(key);
-    if (existing === "A" || existing === "B") return existing;
-    const assigned: "A" | "B" = Math.random() < 0.5 ? "A" : "B";
-    window.localStorage.setItem(key, assigned);
-    trackEvent("experiment_assigned", { experiment: experimentName, variant: assigned });
-    return assigned;
-  } catch {
-    return "A";
+export function trackEvent(name: string, params?: Record<string, string | number | boolean>) {
+  if (typeof window === "undefined") return;
+  if (window.gtag && GA_MEASUREMENT_ID) {
+    window.gtag("event", name, params);
   }
 }
