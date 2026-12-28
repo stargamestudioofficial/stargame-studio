@@ -4,6 +4,7 @@ import { Shell } from "@/components/sg/Shell";
 import { PricingSection } from "@/components/sg/PricingSection";
 import { FULL_ARTWORK_ARCHIVE } from "@/content/artworkCatalog";
 import { FAQ_LD, ORG_LD, SERVICE_LD, STUDIO, STUDIO_ASSETS, WEBSITE_LD, pageHead } from "@/content/site";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const { t } = useI18n();
   const featured = FULL_ARTWORK_ARCHIVE.filter((a) => !a.former && a.artist.toLowerCase() !== "waste").slice(0, 8);
 
   return (
@@ -25,20 +27,23 @@ function HomePage() {
       {/* Left-aligned hero, no pill above headline, one main button, 4-point spacing */}
       <section className="max-w-2xl text-left">
         <h1 className="sg-display text-3xl leading-snug text-primary sm:text-5xl">
-          We make Roblox games, music, UGCs, and hand-drawn art.
+          {t("home.heroHeadline", "We make Roblox games, music, UGCs, and hand-drawn art.")}
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Stargame Studio is run by Lionel in Trinidad &amp; Tobago, Damian in the Netherlands, and Charlie in Poland. Look through our art, animations, and games, or order custom graphics and music made to fit your budget.
+          {t(
+            "home.heroSubtitle",
+            "Stargame Studio is run by Lionel in Trinidad & Tobago, Damian in the Netherlands, and Charlie in Poland. Look through our art, animations, and games, or order custom graphics and music made to fit your budget.",
+          )}
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-6">
           <Link
             to="/commission"
             className="rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Request a commission
+            {t("cta.requestCommission", "Request a commission")}
           </Link>
           <Link to="/artwork" className="text-sm font-semibold text-foreground hover:text-primary hover:underline">
-            Browse all artwork →
+            {t("home.browseArt", "Browse all artwork →")}
           </Link>
           <a
             href={STUDIO.robloxUgcUrl}
@@ -63,23 +68,32 @@ function HomePage() {
       </div>
 
       {/* Concrete studio cards */}
-      <section className="mt-8 grid gap-4 sm:grid-cols-3 text-left">
+      <section className="mt-8 grid gap-4 text-left sm:grid-cols-3">
         <div className="rounded-xl border border-border bg-card p-6">
-          <h2 className="sg-display text-lg text-primary">Commissions</h2>
+          <h2 className="sg-display text-lg text-primary">{t("home.card1Title", "Commissions")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Small designs &amp; PFPs from US$5, character sheets from US$15 (+$6 extra), icons &amp; banners from US$20 (+$4 detail), certificates US$100. 70% goes to the artist.
+            {t(
+              "home.card1Body",
+              "Small designs & PFPs from US$5, character sheets from US$15 (+$6 extra), icons & banners from US$20 (+$4 detail), certificates US$100. 70% goes to the artist.",
+            )}
           </p>
         </div>
         <div className="rounded-xl border border-border bg-card p-6">
-          <h2 className="sg-display text-lg text-primary">Our Games</h2>
+          <h2 className="sg-display text-lg text-primary">{t("home.card2Title", "Our Games")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Starry Simulator (playable on Roblox), StarCity, The Outbreak, and Savior, with our own original characters, art, and music.
+            {t(
+              "home.card2Body",
+              "Starry Simulator (playable on Roblox), StarCity, The Outbreak, and Savior, with our own original characters, art, and music.",
+            )}
           </p>
         </div>
         <div className="rounded-xl border border-border bg-card p-6">
-          <h2 className="sg-display text-lg text-primary">100% Man-Made Art</h2>
+          <h2 className="sg-display text-lg text-primary">{t("home.card3Title", "100% Man-Made Art")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Every drawing, banner, 5K medal, and song is made by real people, never AI. Only the website code used AI help.
+            {t(
+              "home.card3Body",
+              "Every drawing, banner, 5K medal, and song is made by real people, never AI. Only the website code used AI help.",
+            )}
           </p>
         </div>
       </section>
@@ -89,23 +103,29 @@ function HomePage() {
       {/* Simple 3-step ordering guide */}
       <section className="mt-8 rounded-2xl border border-border bg-card p-6 text-left">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="sg-display text-xl text-primary">How Ordering Works (3 Easy Steps)</h2>
+          <h2 className="sg-display text-xl text-primary">{t("home.howOrderTitle", "How Ordering Works (3 Easy Steps)")}</h2>
           <span className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /> Commissions Open Worldwide
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /> {t("home.commissionsOpen", "Commissions Open Worldwide")}
           </span>
         </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3 text-sm">
+        <div className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
           <div>
-            <strong className="text-foreground">1. Pick what you need</strong>
-            <p className="mt-1 text-xs text-muted-foreground">Flyer, 5K medal, banner, logo, Roblox UGC, character art, or original music.</p>
+            <strong className="text-foreground">{t("home.step1Title", "1. Pick what you need")}</strong>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("home.step1Body", "Flyer, 5K medal, banner, logo, Roblox UGC, character art, or original music.")}
+            </p>
           </div>
           <div>
-            <strong className="text-foreground">2. Tell us your idea &amp; budget</strong>
-            <p className="mt-1 text-xs text-muted-foreground">Send your email and Discord or WhatsApp on the Commission page. We fit your budget in any country.</p>
+            <strong className="text-foreground">{t("home.step2Title", "2. Tell us your idea & budget")}</strong>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("home.step2Body", "Send your email and Discord or WhatsApp on the Commission page. We fit your budget in any country.")}
+            </p>
           </div>
           <div>
-            <strong className="text-foreground">3. Approve the sketch &amp; get files</strong>
-            <p className="mt-1 text-xs text-muted-foreground">Review our progress, pay safely (USD, EUR, TTD, PHP, or Robux), and receive clean high-res files.</p>
+            <strong className="text-foreground">{t("home.step3Title", "3. Approve the sketch & get files")}</strong>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("home.step3Body", "Review our progress, pay safely (USD, EUR, TTD, PHP, or Robux), and receive clean high-res files.")}
+            </p>
           </div>
         </div>
       </section>
@@ -113,9 +133,9 @@ function HomePage() {
       {/* Recent Artwork preview */}
       <section className="mt-10 text-left">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="sg-display text-2xl text-primary">Studio Artwork</h2>
+          <h2 className="sg-display text-2xl text-primary">{t("home.showcaseTitle", "Studio Artwork")}</h2>
           <Link to="/artwork" className="text-sm font-semibold text-primary hover:underline">
-            See all artist carousels →
+            {t("home.seeAllArt", "See all artist carousels →")}
           </Link>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -177,13 +197,16 @@ function HomePage() {
       <section className="mt-10 rounded-2xl border border-border bg-card p-6 text-left">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <h2 className="sg-display text-2xl text-primary">Follow Our Content Everywhere</h2>
+            <h2 className="sg-display text-2xl text-primary">{t("home.socialsTitle", "Follow Our Content Everywhere")}</h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              Every official Stargame Studio page, speedpaints, game devlogs, animations, UGCs, and live community updates.
+              {t(
+                "home.socialsSubtitle",
+                "Every official Stargame Studio page, speedpaints, game devlogs, animations, UGCs, and live community updates.",
+              )}
             </p>
           </div>
           <Link to="/announcements" className="text-sm font-semibold text-primary hover:underline">
-            Read Official Announcements →
+            {t("home.readAnnouncements", "Read Official Announcements →")}
           </Link>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

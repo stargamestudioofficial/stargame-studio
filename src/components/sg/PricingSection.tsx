@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 
 type CurrencyCode = "USD" | "EUR" | "TTD" | "PHP" | "GBP" | "ROBUX";
 
@@ -84,13 +85,14 @@ function formatMoney(usd: number, code: CurrencyCode): string {
 }
 
 export function PricingSection() {
+  const { t } = useI18n();
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
 
   return (
     <section id="pricing" className="mt-10 rounded-2xl border border-border bg-card p-6 text-left">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="sg-display text-2xl text-primary">Commission Pricing</h2>
+          <h2 className="sg-display text-2xl text-primary">{t("pricing.title", "Commission Pricing")}</h2>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
             Pick your currency to preview rates. Every design is 100% human-made — <strong className="text-foreground">70% goes directly to the artist</strong> and 30% supports SG Studio staff and upcoming projects.
           </p>
@@ -170,7 +172,7 @@ export function PricingSection() {
       {/* 70/30 transparency bar */}
       <div className="mt-6 rounded-xl border border-border bg-background/70 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-foreground">How every commission payment is split</span>
+          <span className="font-bold text-foreground">{t("pricing.splitTitle", "How every commission payment is split")}</span>
           <span className="text-muted-foreground">USD &amp; EUR priced equally · approximate local estimates</span>
         </div>
         <div className="mt-2.5 flex h-3 w-full overflow-hidden rounded-full bg-muted" role="img" aria-label="70 percent to the artist and 30 percent to SG Studio">
