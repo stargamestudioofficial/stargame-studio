@@ -26,7 +26,7 @@ import { useAuth, type FeedPost, type UserProfile } from "@/lib/auth";
 export const Route = createFileRoute("/feed")({
   head: () =>
     pageHead({
-      metaTitle: "Community Feed — Art, Games & Posts | Stargame Studio",
+      metaTitle: "Community Feed, Art, Games & Posts | Stargame Studio",
       description:
         "Share hand-drawn artwork, game updates, and videos on the Stargame Studio Community Feed. React, comment, and follow artists and developers.",
       path: "/feed",
@@ -90,7 +90,7 @@ function FeedPage() {
           </span>
           <h1 className="sg-display mt-3 text-3xl text-foreground sm:text-4xl">Stargame Community Feed</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Post your artwork, devlogs, and videos—react, comment, share, and follow creators across Stargame Studio. Everything else on the site is open to guests, while the Feed requires a free 13+ account.
+            Post your artwork, devlogs, and videos, react, comment, share, and follow creators across Stargame Studio. Everything else on the site is open to guests, while the Feed requires a free 13+ account.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link to="/auth" className="rounded-md bg-primary px-6 py-2.5 text-sm font-bold text-primary-foreground hover:opacity-90">

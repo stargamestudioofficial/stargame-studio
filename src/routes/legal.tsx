@@ -5,7 +5,7 @@ import { breadcrumbLd, pageHead } from "@/content/site";
 export const Route = createFileRoute("/legal")({
   head: () =>
     pageHead({
-      metaTitle: "Legal, Privacy, Refunds & Accessibility — Stargame Studio",
+      metaTitle: "Legal, Privacy, Refunds & Accessibility, Stargame Studio",
       description:
         "Complete legal disclosures for Stargame Studio (SG Studio): Privacy Policy, Cookie Policy, Terms & Refund Policy, Business Details, Local Laws, WCAG 2.1 AA Accessibility, and 100% Man-Made Art / AI-Assisted Code disclosure.",
       path: "/legal",
@@ -33,7 +33,7 @@ function LegalPage() {
         <section className="rounded-xl border border-primary/50 bg-card p-6 space-y-3">
           <h2 className="sg-display text-xl text-primary">100% Man-Made Art &amp; AI Code Disclosure</h2>
           <p className="text-sm leading-relaxed text-foreground">
-            Every artwork, character sheet, animation, Roblox UGC, icon, comic, and wallpaper produced by Stargame Studio is <strong>100% drawn and made by human artists</strong>—never AI-generated.
+            Every artwork, character sheet, animation, Roblox UGC, icon, comic, and wallpaper produced by Stargame Studio is <strong>100% drawn and made by human artists</strong>, never AI-generated.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             For complete transparency: <strong>the only part of this project created with AI assistance is the website code</strong>.
@@ -43,7 +43,7 @@ function LegalPage() {
         <section className="rounded-xl border border-border bg-card p-6 space-y-3">
           <h2 className="sg-display text-xl text-primary">Business Details &amp; Applicable Laws</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-            <li><strong>Studio Name:</strong> Stargame Studio (SG Studio) — Independent Game &amp; Design Studio</li>
+            <li><strong>Studio Name:</strong> Stargame Studio (SG Studio), Independent Game &amp; Design Studio</li>
             <li><strong>Operating Regions:</strong> Managed from Trinidad &amp; Tobago (Founder: Lionel) and the Netherlands (Co-Founder: Damian), with Co-Founder Charlie in Poland.</li>
             <li><strong>Official Contact:</strong> <a href="mailto:stargamestudioofficial@gmail.com" className="text-primary underline">stargamestudioofficial@gmail.com</a></li>
             <li><strong>Applicable Privacy Laws:</strong> We align with the Trinidad &amp; Tobago Data Protection Act, EU/Netherlands GDPR, UK GDPR, California CCPA/CPRA, and US COPPA (strict 13+ minimum age; 16+ in the EU/EEA without parental consent).</li>

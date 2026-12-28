@@ -8,6 +8,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AnimationsRouteImport } from './routes/animations'
+import { Route as AnnouncementsRouteImport } from './routes/announcements'
 import { Route as ApplyRouteImport } from './routes/apply'
 import { Route as ArtistsRouteImport } from './routes/artists'
 import { Route as ArtworkRouteImport } from './routes/artwork'
@@ -31,6 +32,7 @@ import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
 const AboutRoute = AboutRouteImport.update({ id: '/about', path: '/about', getParentRoute: () => rootRouteImport } as any)
 const AnimationsRoute = AnimationsRouteImport.update({ id: '/animations', path: '/animations', getParentRoute: () => rootRouteImport } as any)
+const AnnouncementsRoute = AnnouncementsRouteImport.update({ id: '/announcements', path: '/announcements', getParentRoute: () => rootRouteImport } as any)
 const ApplyRoute = ApplyRouteImport.update({ id: '/apply', path: '/apply', getParentRoute: () => rootRouteImport } as any)
 const ArtistsRoute = ArtistsRouteImport.update({ id: '/artists', path: '/artists', getParentRoute: () => rootRouteImport } as any)
 const ArtworkRoute = ArtworkRouteImport.update({ id: '/artwork', path: '/artwork', getParentRoute: () => rootRouteImport } as any)
@@ -55,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/animations': typeof AnimationsRoute
+  '/announcements': typeof AnnouncementsRoute
   '/apply': typeof ApplyRoute
   '/artists': typeof ArtistsRoute
   '/artwork': typeof ArtworkRoute
@@ -80,6 +83,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/animations': typeof AnimationsRoute
+  '/announcements': typeof AnnouncementsRoute
   '/apply': typeof ApplyRoute
   '/artists': typeof ArtistsRoute
   '/artwork': typeof ArtworkRoute
@@ -106,6 +110,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/animations': typeof AnimationsRoute
+  '/announcements': typeof AnnouncementsRoute
   '/apply': typeof ApplyRoute
   '/artists': typeof ArtistsRoute
   '/artwork': typeof ArtworkRoute
@@ -129,10 +134,10 @@ export interface FileRoutesById {
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/animations' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/why-human-art' | '/services/$slug' | '/services/'
+  fullPaths: '/' | '/about' | '/animations' | '/announcements' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/why-human-art' | '/services/$slug' | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/animations' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/why-human-art' | '/services/$slug' | '/services'
-  id: '__root__' | '/' | '/about' | '/animations' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/why-human-art' | '/services/$slug' | '/services/'
+  to: '/' | '/about' | '/animations' | '/announcements' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/why-human-art' | '/services/$slug' | '/services'
+  id: '__root__' | '/' | '/about' | '/animations' | '/announcements' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/why-human-art' | '/services/$slug' | '/services/'
   fileRoutesById: FileRoutesById
 }
 
@@ -140,6 +145,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AnimationsRoute: typeof AnimationsRoute
+  AnnouncementsRoute: typeof AnnouncementsRoute
   ApplyRoute: typeof ApplyRoute
   ArtistsRoute: typeof ArtistsRoute
   ArtworkRoute: typeof ArtworkRoute
@@ -166,6 +172,7 @@ declare module '@tanstack/react-router' {
     '/': { id: '/'; path: '/'; fullPath: '/'; preLoaderRoute: typeof IndexRouteImport; parentRoute: typeof rootRouteImport }
     '/about': { id: '/about'; path: '/about'; fullPath: '/about'; preLoaderRoute: typeof AboutRouteImport; parentRoute: typeof rootRouteImport }
     '/animations': { id: '/animations'; path: '/animations'; fullPath: '/animations'; preLoaderRoute: typeof AnimationsRouteImport; parentRoute: typeof rootRouteImport }
+    '/announcements': { id: '/announcements'; path: '/announcements'; fullPath: '/announcements'; preLoaderRoute: typeof AnnouncementsRouteImport; parentRoute: typeof rootRouteImport }
     '/apply': { id: '/apply'; path: '/apply'; fullPath: '/apply'; preLoaderRoute: typeof ApplyRouteImport; parentRoute: typeof rootRouteImport }
     '/artists': { id: '/artists'; path: '/artists'; fullPath: '/artists'; preLoaderRoute: typeof ArtistsRouteImport; parentRoute: typeof rootRouteImport }
     '/artwork': { id: '/artwork'; path: '/artwork'; fullPath: '/artwork'; preLoaderRoute: typeof ArtworkRouteImport; parentRoute: typeof rootRouteImport }
@@ -192,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AnimationsRoute: AnimationsRoute,
+  AnnouncementsRoute: AnnouncementsRoute,
   ApplyRoute: ApplyRoute,
   ArtistsRoute: ArtistsRoute,
   ArtworkRoute: ArtworkRoute,

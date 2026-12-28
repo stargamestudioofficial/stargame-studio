@@ -1,16 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { Camera, CheckCircle2, Globe, Lock, LogOut, Save, Users } from "lucide-react";
+import { useMemo, useState } from "react";
+import {
+  BarChart3,
+  Camera,
+  CheckCircle2,
+  Globe,
+  Lock,
+  LogOut,
+  Megaphone,
+  RotateCcw,
+  Save,
+  Search,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import { Shell } from "@/components/sg/Shell";
 import { pageHead } from "@/content/site";
-import { useAuth, type GenderOption, type MemberRole } from "@/lib/auth";
+import { getMeasurementId, readStudioStats, resetStudioStats } from "@/lib/analytics";
+import { ALL_MEMBER_ROLES, useAuth, type GenderOption, type MemberRole } from "@/lib/auth";
 
 export const Route = createFileRoute("/profile")({
   head: () =>
     pageHead({
-      metaTitle: "Your Profile & Public Directory | Stargame Studio",
+      metaTitle: "Your Profile & Studio Settings | Stargame Studio",
       description:
-        "Edit your Stargame Studio profile picture, display name, role, country, age, email, password, and public visibility settings.",
+        "Edit your Stargame Studio profile picture, display name, role, country, age, email, password, and studio admin settings.",
       path: "/profile",
     }),
   component: ProfilePage,
@@ -20,7 +34,16 @@ const field =
   "mt-1 w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none";
 
 function ProfilePage() {
-  const { user, users, following, updateProfile, toggleFollow, signOut } = useAuth();
+  const {
+    user,
+    users,
+    following,
+    announcements,
+    updateProfile,
+    toggleFollow,
+    adminUpdateUser,
+    signOut,
+  } = useAuth();
   const [name, setName] = useState(user?.name ?? "");
   const [handle, setHandle] = useState(user?.handle ?? "");
   const [email, setEmail] = useState(user?.email ?? "");
@@ -33,6 +56,48 @@ function ProfilePage() {
   const [bio, setBio] = useState(user?.bio ?? "");
   const [isPublic, setIsPublic] = useState(user?.isPublic ?? true);
   const [status, setStatus] = useState<string>("");
+
+  // Admin settings state
+  const [memberSearch, setMemberSearch] = useState("");
+  const [stats, setStats] = useState(() => readStudioStats());
+  const gaId = getMeasurementId();
+
+  const filteredUsers = useMemo(() => {
+    const q = memberSearch.trim().toLowerCase();
+    if (!q) return users;
+    return users.filter(
+      (u) =>
+        u.name.toLowerCase().includes(q) ||
+        u.handle.toLowerCase().includes(q) ||
+        u.email.toLowerCase().includes(q) ||
+        u.role.toLowerCase().includes(q),
+    );
+  }, [users, memberSearch]);
+
+  const topRoutes = useMemo(() => {
+    return Object.entries(stats.routeViews)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8);
+  }, [stats.routeViews]);
+
+  const totalAnnouncementReactions = useMemo(() => {
+    return announcements.reduce(
+      (sum, a) => sum + Object.values(a.reactions).reduce((acc, list) => acc + list.length, 0),
+      0,
+    );
+  }, [announcements]);
+
+  const officialTeamCount = useMemo(
+    () =>
+      users.filter(
+        (u) =>
+          u.isOfficial ||
+          ["Founder", "Co-Founder", "Senior Staff", "SG Artist", "SG Designer", "SG Developer", "2D Animator"].includes(
+            u.role,
+          ),
+      ).length,
+    [users],
+  );
 
   function onPhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -98,7 +163,14 @@ function ProfilePage() {
             className="h-16 w-16 rounded-full border-2 border-primary object-cover"
           />
           <div>
-            <h1 className="sg-display text-2xl text-primary sm:text-3xl">{user.name}</h1>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="sg-display text-2xl text-primary sm:text-3xl">{user.name}</h1>
+              {user.isAdmin && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary/20 px-2.5 py-0.5 text-xs font-bold text-primary">
+                  <ShieldCheck className="h-3.5 w-3.5" /> SG Official Admin
+                </span>
+              )}
+            </div>
             <p className="text-xs text-muted-foreground">
               @{user.handle} {user.role ? `· ${user.role}` : ""} · {user.country || "Worldwide"}
             </p>
@@ -112,6 +184,198 @@ function ProfilePage() {
           <LogOut className="h-3.5 w-3.5" /> Sign Out
         </button>
       </div>
+
+      {/* SG Official Admin Settings: Statistics + Account Role & Announcement Permissions */}
+      {user.isAdmin && (
+        <section className="mt-8 space-y-6 rounded-2xl border border-primary/40 bg-card p-5 text-left sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="sg-display flex items-center gap-2 text-xl text-primary">
+                <BarChart3 className="h-5 w-5" /> SG Studio Settings &amp; Statistics
+              </h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Live site analytics, Google Analytics 4 status, and account role/announcement permissions.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to="/announcements"
+                className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground hover:opacity-90"
+              >
+                <Megaphone className="h-3.5 w-3.5" /> Open Announcements
+              </Link>
+              <button
+                type="button"
+                onClick={() => setStats(resetStudioStats())}
+                className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-2 text-xs font-semibold text-muted-foreground hover:border-primary hover:text-primary"
+              >
+                <RotateCcw className="h-3.5 w-3.5" /> Reset Local Stats
+              </button>
+            </div>
+          </div>
+
+          {/* Analytics Summary Grid */}
+          <div className="grid gap-3 sm:grid-cols-4">
+            <div className="rounded-xl border border-border bg-background/70 p-4">
+              <p className="text-xs text-muted-foreground">Total Page Views</p>
+              <p className="sg-display mt-1 text-2xl text-primary">{stats.totalPageViews}</p>
+            </div>
+            <div className="rounded-xl border border-border bg-background/70 p-4">
+              <p className="text-xs text-muted-foreground">Registered Accounts</p>
+              <p className="sg-display mt-1 text-2xl text-foreground">{users.length}</p>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">{officialTeamCount} staff / artists</p>
+            </div>
+            <div className="rounded-xl border border-border bg-background/70 p-4">
+              <p className="text-xs text-muted-foreground">Announcements &amp; Reactions</p>
+              <p className="sg-display mt-1 text-2xl text-foreground">{announcements.length}</p>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">{totalAnnouncementReactions} custom emoji reactions</p>
+            </div>
+            <div className="rounded-xl border border-border bg-background/70 p-4">
+              <p className="text-xs text-muted-foreground">Google Analytics 4</p>
+              <p className="mt-1 text-sm font-bold text-foreground">
+                {gaId ? `Connected (${gaId})` : "Ready (Set VITE_GA_MEASUREMENT_ID)"}
+              </p>
+              <p className="mt-0.5 text-[11px] text-muted-foreground">Consent-gated tracking active</p>
+            </div>
+          </div>
+
+          {/* Top Routes & Events */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-border bg-background/60 p-4">
+              <h3 className="text-xs font-bold text-foreground">Top Visited Pages</h3>
+              {topRoutes.length === 0 ? (
+                <p className="mt-2 text-xs text-muted-foreground">No page views recorded yet in this browser.</p>
+              ) : (
+                <ul className="mt-2 space-y-1.5 text-xs">
+                  {topRoutes.map(([routePath, count]) => (
+                    <li key={routePath} className="flex items-center justify-between">
+                      <span className="font-mono text-foreground">{routePath}</span>
+                      <span className="font-bold text-primary">{count}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div className="rounded-xl border border-border bg-background/60 p-4">
+              <h3 className="text-xs font-bold text-foreground">Tracked Studio Events</h3>
+              {Object.keys(stats.events).length === 0 ? (
+                <p className="mt-2 text-xs text-muted-foreground">Events appear as visitors click links, react, or submit forms.</p>
+              ) : (
+                <ul className="mt-2 space-y-1.5 text-xs">
+                  {Object.entries(stats.events)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 8)
+                    .map(([evName, count]) => (
+                      <li key={evName} className="flex items-center justify-between">
+                        <span className="font-mono text-foreground">{evName}</span>
+                        <span className="font-bold text-primary">{count}</span>
+                      </li>
+                    ))}
+                </ul>
+              )}
+            </div>
+          </div>
+
+          {/* Member Search, Role Assignment & Announcement Permissions */}
+          <div className="border-t border-border pt-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-bold text-foreground">Assign Official Roles &amp; Announcement Permissions</h3>
+                <p className="text-xs text-muted-foreground">
+                  Search any account to mark them as an Official SG Artist/Developer and allow or block announcement posting.
+                </p>
+              </div>
+              <div className="relative w-full sm:w-64">
+                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                <input
+                  value={memberSearch}
+                  onChange={(e) => setMemberSearch(e.target.value)}
+                  placeholder="Search name, @handle, role..."
+                  className="w-full rounded-md border border-border bg-background py-2 pl-9 pr-3 text-xs text-foreground focus:border-primary focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4 space-y-2.5">
+              {filteredUsers.map((m) => (
+                <div
+                  key={m.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-background/70 p-3.5"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <img src={m.avatar} alt={m.name} className="h-10 w-10 shrink-0 rounded-full border border-primary/40 object-cover" />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-foreground">
+                        {m.name}{" "}
+                        {m.isOfficial && (
+                          <span className="ml-1 rounded bg-primary/20 px-1.5 py-0.5 text-[10px] font-bold text-primary">
+                            Official
+                          </span>
+                        )}
+                      </p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        @{m.handle} · {m.email}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <select
+                      value={m.role}
+                      onChange={(e) => adminUpdateUser(m.id, { role: e.target.value as MemberRole })}
+                      aria-label={`Role for ${m.name}`}
+                      className="rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground focus:border-primary focus:outline-none"
+                    >
+                      {ALL_MEMBER_ROLES.map((r) => (
+                        <option key={r || "none"} value={r}>
+                          {r || "No role"}
+                        </option>
+                      ))}
+                    </select>
+
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(m.isOfficial)}
+                        onChange={(e) => adminUpdateUser(m.id, { isOfficial: e.target.checked })}
+                        className="h-3.5 w-3.5 accent-primary"
+                      />
+                      Official SG
+                    </label>
+
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(m.canPostAnnouncements)}
+                        onChange={(e) => adminUpdateUser(m.id, { canPostAnnouncements: e.target.checked })}
+                        className="h-3.5 w-3.5 accent-primary"
+                      />
+                      Can Post Announcements
+                    </label>
+
+                    {!m.isAdmin && (
+                      <button
+                        type="button"
+                        onClick={() => adminUpdateUser(m.id, { banned: !m.banned })}
+                        className={`rounded-md border px-2.5 py-1.5 text-xs font-semibold ${
+                          m.banned
+                            ? "border-emerald-500/50 text-emerald-400 hover:bg-emerald-500/10"
+                            : "border-destructive/40 text-destructive hover:bg-destructive/10"
+                        }`}
+                      >
+                        {m.banned ? "Unban" : "Suspend"}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+              {filteredUsers.length === 0 && (
+                <p className="text-xs text-muted-foreground">No accounts match &ldquo;{memberSearch}&rdquo;.</p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <form onSubmit={onSave} className="mt-8 grid gap-4 rounded-xl border border-border bg-card/85 p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-4">
@@ -185,7 +449,7 @@ function ProfilePage() {
           <input type="checkbox" checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} className="h-4 w-4 accent-primary" />
           <span className="inline-flex items-center gap-1.5">
             {isPublic ? <Globe className="h-4 w-4 text-primary" /> : <Lock className="h-4 w-4 text-muted-foreground" />}
-            <strong>{isPublic ? "Public Profile" : "Private Profile"}</strong> —{" "}
+            <strong>{isPublic ? "Public Profile" : "Private Profile"}</strong> , {" "}
             <span className="text-xs text-muted-foreground">
               {isPublic ? "Anyone on Stargame Studio can view your profile and follow you." : "Hidden from the public directory."}
             </span>

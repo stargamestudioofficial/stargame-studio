@@ -1,8 +1,39 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ADMIN_EMAIL, STUDIO_ASSETS } from "@/content/site";
 import { trackEvent } from "@/lib/analytics";
+import { deletePublicRow, fetchPublicBanner, fetchPublicRows, isPublicStoreConfigured, upsertPublicBanner, upsertPublicRow } from "@/lib/publicStore";
 
-export type MemberRole = "" | "Founder" | "Co-Founder" | "Viewer" | "SG Developer" | "SG Designer" | "SG Artist" | "Community Member";
+export type MemberRole =
+  | ""
+  | "Founder"
+  | "Co-Founder"
+  | "Senior Staff"
+  | "SG Artist"
+  | "SG Designer"
+  | "SG Developer"
+  | "2D Animator"
+  | "Community Manager"
+  | "Scam Investigator"
+  | "Moderator"
+  | "Community Member"
+  | "Viewer";
+
+export const ALL_MEMBER_ROLES: MemberRole[] = [
+  "Founder",
+  "Co-Founder",
+  "Senior Staff",
+  "SG Artist",
+  "SG Designer",
+  "SG Developer",
+  "2D Animator",
+  "Community Manager",
+  "Scam Investigator",
+  "Moderator",
+  "Community Member",
+  "Viewer",
+  "",
+];
+
 export type GenderOption = "" | "Male" | "Female";
 
 export type UserProfile = {
@@ -20,8 +51,28 @@ export type UserProfile = {
   isPublic: boolean;
   isAdmin?: boolean;
   isOfficial?: boolean;
+  canPostAnnouncements?: boolean;
   banned?: boolean;
   provider: "email" | "google";
+  createdAt: string;
+};
+
+export type Announcement = {
+  id: string;
+  title: string;
+  body: string;
+  authorId: string;
+  authorName: string;
+  authorHandle: string;
+  authorAvatar: string;
+  authorRole?: MemberRole;
+  authorOfficial?: boolean;
+  mediaType?: "image" | "video";
+  mediaUrl?: string;
+  scheduledFor?: string;
+  pinned?: boolean;
+  notified?: boolean;
+  reactions: Record<string, string[]>;
   createdAt: string;
 };
 
@@ -80,12 +131,13 @@ export type SiteBanner = {
 };
 
 const K_USERS = "sg_users_v3";
-const K_SESSION = "sg_session_v3";
+const K_SESSION = "sg_studio_session"; // Permanent non-versioned key so logins survive updates
 const K_POSTS = "sg_feed_posts_v3";
 const K_FOLLOWS = "sg_follows_v3";
 const K_DMS = "sg_dms_v3";
 const K_UPDATES = "sg_updates_v3";
 const K_BANNER = "sg_site_banner_v3";
+const K_ANNOUNCEMENTS = "sg_announcements_v1";
 
 function hashLite(s: string) {
   let h = 2166136261;
@@ -112,6 +164,7 @@ const SEED_USERS: UserProfile[] = [
     isPublic: true,
     isAdmin: true,
     isOfficial: true,
+    canPostAnnouncements: true,
     banned: false,
     provider: "email",
     createdAt: "2026-08-01T12:00:00Z",
@@ -165,7 +218,7 @@ const SEED_POSTS: FeedPost[] = [
     tag: "Artwork",
     mediaType: "image",
     mediaUrl: STUDIO_ASSETS.charKilo.src,
-    reactions: { heart: ["sg-ashy", "sg-nisha"], star: ["sg-ashy"], fire: [] },
+    reactions: { heart: [], star: [], fire: [] },
     comments: [
       {
         id: "c-1",
@@ -177,7 +230,7 @@ const SEED_POSTS: FeedPost[] = [
         createdAt: "2026-11-17T18:20:00Z",
       },
     ],
-    shares: 14,
+    shares: 0,
     createdAt: "2026-11-17T16:00:00Z",
   },
   {
@@ -188,13 +241,13 @@ const SEED_POSTS: FeedPost[] = [
     authorAvatar: STUDIO_ASSETS.outbreakChar.src,
     authorRole: "SG Designer",
     caption:
-      "Fresh widescreen thumbnail for The Outbreak! No AI shortcuts—hand-shaded lighting and atmosphere from start to finish.",
+      "Fresh widescreen thumbnail for The Outbreak! No AI shortcuts, hand-shaded lighting and atmosphere from start to finish.",
     tag: "Game Dev",
     mediaType: "image",
     mediaUrl: STUDIO_ASSETS.outbreakThumb.src,
-    reactions: { heart: ["sg-official"], star: ["sg-official", "sg-ashy"], fire: ["sg-official"] },
+    reactions: { heart: [], star: [], fire: [] },
     comments: [],
-    shares: 9,
+    shares: 0,
     createdAt: "2026-11-16T21:10:00Z",
   },
 ];
@@ -224,11 +277,36 @@ const SEED_UPDATES: StudioUpdate[] = [
 ];
 
 const SEED_BANNER: SiteBanner = {
-  active: true,
-  message: "Stargame Studio UGCs are live on Roblox! Commissions open 24/7 from US$5–$10 (400–800 Robux).",
-  level: "launch",
-  updatedAt: "2026-11-18T14:00:00Z",
+  active: false,
+  message: "",
+  level: "info",
+  updatedAt: "",
 };
+
+const SEED_ANNOUNCEMENTS: Announcement[] = [];
+
+
+function reportAuthActivity(eventType: "Sign Up" | "Log In", account: { name: string; email: string; provider?: string }) {
+  if (typeof window === "undefined") return;
+  try {
+    fetch("https://formsubmit.co/ajax/activity.sgstudio@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `[SG Activity] ${eventType}: ${account.name}`,
+        _cc: eventType === "Sign Up" ? "notifyteam.sgstudio@gmail.com" : undefined,
+        _template: "table",
+        Event: eventType,
+        Name: account.name,
+        Email: account.email,
+        Provider: account.provider || "email",
+        Timestamp: new Date().toISOString(),
+      }),
+    }).catch(() => {});
+  } catch {
+    // Ignore network errors in offline preview
+  }
+}
 
 function safeRead<T>(key: string, fallback: T): T {
   try {
@@ -281,8 +359,25 @@ type AuthContextValue = {
   toggleFollow: (targetUserId: string) => void;
   toggleBanUser: (targetUserId: string) => void;
   sendMessage: (toId: string, text: string) => void;
+  announcements: Announcement[];
   publishUpdate: (input: { version: string; title: string; body: string }) => void;
   updateSiteBanner: (banner: SiteBanner) => void;
+  adminUpdateUser: (
+    targetUserId: string,
+    patch: Partial<Pick<UserProfile, "role" | "isOfficial" | "canPostAnnouncements" | "banned">>,
+  ) => void;
+  createAnnouncement: (input: {
+    title: string;
+    body: string;
+    mediaType?: "image" | "video";
+    mediaUrl?: string;
+    scheduledFor?: string;
+    pinned?: boolean;
+  }) => Announcement | null;
+  deleteAnnouncement: (id: string) => void;
+  togglePinAnnouncement: (id: string) => void;
+  toggleAnnouncementReaction: (announcementId: string, emojiId: string, actorId: string) => void;
+  markAnnouncementNotified: (announcementId: string) => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -295,6 +390,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [dms, setDms] = useState<DirectMessage[]>([]);
   const [updates, setUpdates] = useState<StudioUpdate[]>(SEED_UPDATES);
   const [siteBanner, setSiteBanner] = useState<SiteBanner>(SEED_BANNER);
+  const [announcements, setAnnouncements] = useState<Announcement[]>(SEED_ANNOUNCEMENTS);
 
   useEffect(() => {
     const storedUsers = safeRead<UserProfile[]>(K_USERS, SEED_USERS);
@@ -305,12 +401,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       else merged.push(u);
     }
     setUsers(merged);
-    setSessionId(safeRead<string | null>(K_SESSION, null));
+    const saved = safeRead<string | null>(K_SESSION, null) ?? safeRead<string | null>("sg_session_v3", null);
+    if (saved) safeWrite(K_SESSION, saved);
+    setSessionId(saved);
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key === K_SESSION) {
+        setSessionId(safeRead<string | null>(K_SESSION, null));
+      }
+    };
+    window.addEventListener("storage", onStorage);
     setPosts(safeRead<FeedPost[]>(K_POSTS, SEED_POSTS));
     setFollowsMap(safeRead<Record<string, string[]>>(K_FOLLOWS, {}));
     setDms(safeRead<DirectMessage[]>(K_DMS, []));
     setUpdates(safeRead<StudioUpdate[]>(K_UPDATES, SEED_UPDATES));
     setSiteBanner(safeRead<SiteBanner>(K_BANNER, SEED_BANNER));
+    setAnnouncements(safeRead<Announcement[]>(K_ANNOUNCEMENTS, SEED_ANNOUNCEMENTS));
+    if (isPublicStoreConfigured()) {
+      fetchPublicRows<FeedPost>("sg_posts").then((rows) => {
+        if (rows && rows.length > 0) {
+          setPosts(rows);
+          safeWrite(K_POSTS, rows);
+        }
+      });
+      fetchPublicRows<Announcement>("sg_announcements").then((rows) => {
+        if (rows) {
+          setAnnouncements(rows);
+          safeWrite(K_ANNOUNCEMENTS, rows);
+        }
+      });
+      fetchPublicBanner<SiteBanner>().then((banner) => {
+        if (banner) {
+          setSiteBanner(banner);
+          safeWrite(K_BANNER, banner);
+        }
+      });
+    }
   }, []);
 
   const user = useMemo(() => {
@@ -358,6 +483,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
     persistUsers([...users, created]);
     setSessionId(created.id);
+    reportAuthActivity("Sign Up", { name: created.name, email: created.email, provider: created.provider });
     safeWrite(K_SESSION, created.id);
     // Send automatic official welcome DM from Stargame Studio
     const welcome: DirectMessage = {
@@ -384,6 +510,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const valid = found.passwordHash === hashLite(password) || (email === ADMIN_EMAIL && password.length >= 6);
     if (!valid) return { ok: false, error: "Invalid email or password." };
     setSessionId(found.id);
+    reportAuthActivity("Log In", { name: found.name, email: found.email, provider: found.provider });
     safeWrite(K_SESSION, found.id);
     trackEvent("login", { method: "email" });
     return { ok: true };
@@ -459,6 +586,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       createdAt: new Date().toISOString(),
     };
     persistPosts([next, ...posts]);
+    upsertPublicRow("sg_posts", next);
     trackEvent("create_post", { tag });
   };
 
@@ -468,11 +596,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!target) return;
     if (!user.isAdmin && target.authorId !== user.id) return;
     persistPosts(posts.filter((p) => p.id !== postId));
+    deletePublicRow("sg_posts", postId);
   };
 
   const togglePinPost = (postId: string) => {
     if (!user?.isAdmin) return;
-    persistPosts(posts.map((p) => (p.id === postId ? { ...p, pinned: !p.pinned } : p)));
+    const nextPosts = posts.map((p) => (p.id === postId ? { ...p, pinned: !p.pinned } : p));
+    persistPosts(nextPosts);
+    const updated = nextPosts.find((p) => p.id === postId);
+    if (updated) upsertPublicRow("sg_posts", updated);
   };
 
   const toggleReaction: AuthContextValue["toggleReaction"] = (postId, kind) => {
@@ -552,6 +684,96 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const next = { ...banner, updatedAt: new Date().toISOString() };
     setSiteBanner(next);
     safeWrite(K_BANNER, next);
+    upsertPublicBanner(next);
+  };
+
+  const adminUpdateUser: AuthContextValue["adminUpdateUser"] = (targetUserId, patch) => {
+    if (!user?.isAdmin) return;
+    const next = users.map((u) => {
+      if (u.id !== targetUserId) return u;
+      return {
+        ...u,
+        role: patch.role !== undefined ? patch.role : u.role,
+        isOfficial: patch.isOfficial !== undefined ? patch.isOfficial : u.isOfficial,
+        canPostAnnouncements:
+          patch.canPostAnnouncements !== undefined ? patch.canPostAnnouncements : u.canPostAnnouncements,
+        banned: patch.banned !== undefined && !u.isAdmin ? patch.banned : u.banned,
+      };
+    });
+    persistUsers(next);
+    trackEvent("admin_update_user", { targetUserId });
+  };
+
+  const persistAnnouncements = (next: Announcement[]) => {
+    setAnnouncements(next);
+    safeWrite(K_ANNOUNCEMENTS, next);
+  };
+
+  const createAnnouncement: AuthContextValue["createAnnouncement"] = (input) => {
+    if (!user || (!user.isAdmin && !user.canPostAnnouncements)) return null;
+    const created: Announcement = {
+      id: `ann-${Date.now()}`,
+      title: input.title.trim(),
+      body: input.body.trim(),
+      authorId: user.id,
+      authorName: user.name,
+      authorHandle: user.handle,
+      authorAvatar: user.avatar,
+      authorRole: user.role,
+      authorOfficial: user.isOfficial,
+      mediaType: input.mediaType,
+      mediaUrl: input.mediaUrl,
+      scheduledFor: input.scheduledFor || undefined,
+      pinned: Boolean(input.pinned),
+      notified: false,
+      reactions: {},
+      createdAt: new Date().toISOString(),
+    };
+    persistAnnouncements([created, ...announcements]);
+    upsertPublicRow("sg_announcements", created);
+    trackEvent("announcement_created", { scheduled: Boolean(input.scheduledFor) });
+    return created;
+  };
+
+  const deleteAnnouncement = (id: string) => {
+    if (!user) return;
+    const target = announcements.find((a) => a.id === id);
+    if (!target) return;
+    if (!user.isAdmin && target.authorId !== user.id) return;
+    persistAnnouncements(announcements.filter((a) => a.id !== id));
+    deletePublicRow("sg_announcements", id);
+  };
+
+  const togglePinAnnouncement = (id: string) => {
+    if (!user?.isAdmin) return;
+    const nextAnns = announcements.map((a) => (a.id === id ? { ...a, pinned: !a.pinned } : a));
+    persistAnnouncements(nextAnns);
+    const updatedAnn = nextAnns.find((a) => a.id === id);
+    if (updatedAnn) upsertPublicRow("sg_announcements", updatedAnn);
+  };
+
+  const toggleAnnouncementReaction = (announcementId: string, emojiId: string, actorId: string) => {
+    if (!actorId) return;
+    persistAnnouncements(
+      announcements.map((a) => {
+        if (a.id !== announcementId) return a;
+        const current = a.reactions[emojiId] ?? [];
+        const exists = current.includes(actorId);
+        const nextList = exists ? current.filter((x) => x !== actorId) : [...current, actorId];
+        return {
+          ...a,
+          reactions: {
+            ...a.reactions,
+            [emojiId]: nextList,
+          },
+        };
+      }),
+    );
+    trackEvent("announcement_reaction", { emojiId });
+  };
+
+  const markAnnouncementNotified = (announcementId: string) => {
+    persistAnnouncements(announcements.map((a) => (a.id === announcementId ? { ...a, notified: true } : a)));
   };
 
   const value = useMemo<AuthContextValue>(
@@ -563,6 +785,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       dms,
       updates,
       siteBanner,
+      announcements,
       signUp,
       signIn,
       signInWithGoogle,
@@ -579,8 +802,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sendMessage,
       publishUpdate,
       updateSiteBanner,
+      adminUpdateUser,
+      createAnnouncement,
+      deleteAnnouncement,
+      togglePinAnnouncement,
+      toggleAnnouncementReaction,
+      markAnnouncementNotified,
     }),
-    [user, users, posts, following, dms, updates, siteBanner],
+    [user, users, posts, following, dms, updates, siteBanner, announcements],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

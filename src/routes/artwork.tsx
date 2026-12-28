@@ -9,7 +9,7 @@ import { DRIVE_CHARACTER_SHEETS, getLiveDriveArtwork } from "@/lib/driveArtwork.
 export const Route = createFileRoute("/artwork")({
   head: () =>
     pageHead({
-      metaTitle: "Artwork — Stargame Studio (SG Studio)",
+      metaTitle: "Artwork, Stargame Studio (SG Studio)",
       description:
         "Browse every 100% human-made artwork and character sheet by Stargame Studio current and former artists across StarCity, The Outbreak, Savior, Universal, and Starry Simulator.",
       path: "/artwork",
@@ -198,7 +198,7 @@ function ArtworkPage() {
       <div className="max-w-2xl text-left">
         <h1 className="sg-display text-3xl text-primary sm:text-5xl">Artwork</h1>
         <p className="mt-4 text-sm text-muted-foreground sm:text-base">
-          Every piece here is 100% human-made by our artists—never AI-generated. Use the left and right arrows on each artist&apos;s card to flip through all {allArtworks.length} works.
+          Every piece here is 100% human-made by our artists, never AI-generated. Use the left and right arrows on each artist&apos;s card to flip through all {allArtworks.length} works.
         </p>
       </div>
 

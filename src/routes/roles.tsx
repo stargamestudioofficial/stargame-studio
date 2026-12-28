@@ -31,8 +31,8 @@ const ROLE_GROUPS: Array<{ heading: string; roles: RoleItem[] }> = [
   {
     heading: "Leadership & Management",
     roles: [
-      { title: "Founder / CEO", status: "Active", what: "Leads overall studio vision, agency partnerships, client direction, and final approvals (Lionel — Trinidad & Tobago).", why: "Keeps every department aligned toward long-term studio growth." },
-      { title: "Co-Founders / Board of Directors", status: "Active", what: "Co-manages studio operations, technical direction, quota oversight, and strategic decisions (Damian / niamaru87 — Netherlands, Charlie / peachu.dev — Poland).", why: "Provides international leadership across time zones so the studio runs smoothly 24/7." },
+      { title: "Founder / CEO", status: "Active", what: "Leads overall studio vision, agency partnerships, client direction, and final approvals (Lionel).", why: "Keeps every department aligned toward long-term studio growth." },
+      { title: "Co-Founders / Board of Directors", status: "Active", what: "Co-manages studio operations, technical direction, quota oversight, and strategic decisions (Damian / niamaru87, Charlie / peachu.dev).", why: "Provides international leadership across time zones so the studio runs smoothly 24/7." },
       { title: "Senior Staff (Every Department)", status: "Recruiting", what: "Experienced leads in design, development, moderation, and media who mentor new members and review work before delivery.", why: "Protects studio quality as we take on more clients and larger games." },
       { title: "Project Manager / Producer", status: "Recruiting", what: "Tracks task deadlines, coordinates client briefs, and keeps designers and developers on schedule.", why: "Ensures every commission and game update ships on time without bottlenecks." },
     ],
@@ -57,7 +57,7 @@ const ROLE_GROUPS: Array<{ heading: string; roles: RoleItem[] }> = [
   {
     heading: "Game & Software Development (Roblox & PC / Godot)",
     roles: [
-      { title: "Scripters / Programmers (Roblox Luau & Godot GDScript/C#)", status: "Recruiting", what: "Codes gameplay mechanics, UI systems, data saving, Discord bots, and web tools.", why: "Turns our art and game concepts into smooth, playable experiences." },
+      { title: "Scripters / Programmers (Roblox Luau & Godot GDScript/C#)", status: "Recruiting", what: "Codes gameplay mechanics, UI systems, data saving, and studio web tools.", why: "Turns our art and game concepts into smooth, playable experiences." },
       { title: "3D Modelers & Character Modelers", status: "Recruiting", what: "Creates 3D assets, props, Roblox UGC accessories, and custom rigged characters in Blender.", why: "Expands our Roblox UGC catalog and builds original characters for our games." },
       { title: "3D Animators & Riggers", status: "Recruiting", what: "Rigs characters and animates movement, combat, emotes, and in-game cutscenes.", why: "Makes gameplay feel responsive, expressive, and polished." },
       { title: "Builders & Map / Environment Designers", status: "Recruiting", what: "Constructs worlds, lobbies, lighting, and playable levels across Roblox and PC engines.", why: "Gives every game world its own recognizable atmosphere." },
@@ -86,7 +86,7 @@ function RolesPage() {
       <div className="max-w-3xl text-left">
         <h1 className="sg-display text-3xl text-primary sm:text-5xl">Agency Roles &amp; How Pay Works</h1>
         <p className="mt-4 text-sm text-muted-foreground sm:text-base">
-          Stargame Studio runs like an online creative and game agency—connecting human artists, developers, and staff worldwide with clients and original game projects.
+          Stargame Studio runs like an online creative and game agency, connecting human artists, developers, and staff worldwide with clients and original game projects.
         </p>
       </div>
 
@@ -103,9 +103,9 @@ function RolesPage() {
         <div className="rounded-xl border border-border bg-card p-6 space-y-2">
           <h2 className="sg-display text-xl text-primary">Client Pricing &amp; Future Roadmap</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-            <li><strong>Budget-Flexible Worldwide:</strong> Standard single designs are <strong>US$10 (800 Robux)</strong> or <strong>US$5 (400 Robux)</strong> for 6+ bulk orders—and we adjust bundles to fit local vendors, schools, churches, or global companies regardless of country.</li>
+            <li><strong>Budget-Flexible Worldwide:</strong> Standard single designs are <strong>US$10 (800 Robux)</strong> or <strong>US$5 (400 Robux)</strong> for 6+ bulk orders, and we adjust bundles to fit local vendors, schools, churches, or global companies regardless of country.</li>
             <li><strong>Payment Methods:</strong> USD, EUR (€), TTD (TT$), PHP (₱), and Robux (50% deposit upfront on custom commercial projects).</li>
-            <li><strong>Coming Next:</strong> Direct on-site card checkout, automated team payout dashboards, revenue-share splits on games/UGCs/Discord bots, and our dropship clothing store.</li>
+            <li><strong>Coming Next:</strong> Expanded direct payment options, automated team payout dashboards, and revenue-share splits on games and UGCs.</li>
           </ul>
         </div>
       </section>

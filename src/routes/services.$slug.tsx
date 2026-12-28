@@ -39,7 +39,7 @@ export const Route = createFileRoute("/services/$slug")({
             ]),
           ],
         })
-      : { meta: [{ title: "Unavailable — Stargame Studio" }, { name: "robots", content: "noindex" }] },
+      : { meta: [{ title: "Unavailable, Stargame Studio" }, { name: "robots", content: "noindex" }] },
   component: () => (
     <Shell>
       <PageBody page={Route.useLoaderData()} />

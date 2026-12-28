@@ -7,7 +7,7 @@ import { STUDIO, breadcrumbLd, pageHead } from "@/content/site";
 export const Route = createFileRoute("/apply")({
   head: () =>
     pageHead({
-      metaTitle: "Apply to Join Stargame Studio — Artists, Devs, Staff & Partners",
+      metaTitle: "Apply to Join Stargame Studio, Artists, Devs, Staff & Partners",
       description:
         "Apply online to join Stargame Studio as an artist, designer, animator, browser extension or PC/Godot developer, QA tester, staff member, teacher, or partner.",
       path: "/apply",
@@ -165,7 +165,7 @@ function ApplyPage() {
     setErrMsg("");
 
     const bodyObj: Record<string, string> = {
-      _subject: `New ${role} Application — ${String(fd.get("name") || "")}`,
+      _subject: `New ${role} Application, ${String(fd.get("name") || "")}`,
       _template: "table",
       _captcha: "false",
       _replyto: String(fd.get("email") || ""),
@@ -185,7 +185,7 @@ function ApplyPage() {
       if (!res.ok) throw new Error("Could not submit right now.");
       setStatus("sent");
     } catch {
-      setErrMsg(`Could not send automatically—please email your application directly to ${STUDIO.email}.`);
+      setErrMsg(`Could not send automatically, please email your application directly to ${STUDIO.email}.`);
       setStatus("error");
     }
   };
@@ -199,7 +199,7 @@ function ApplyPage() {
           <CheckCircle2 className="h-10 w-10 text-primary" />
           <h1 className="sg-display mt-4 text-3xl text-primary">Application Sent</h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            Your application has been sent to <strong>{STUDIO.email}</strong>. Keep an eye on your email, Discord, or WhatsApp—a Founder or Senior Staff member will reach out once we review it.
+            Your application has been sent to <strong>{STUDIO.email}</strong>. Keep an eye on your email, Discord, or WhatsApp, a Founder or Senior Staff member will reach out once we review it.
           </p>
           <button
             type="button"
@@ -359,7 +359,7 @@ function ApplyPage() {
             <legend className="px-2 text-xs font-bold text-primary">Mandatory Team Agreements (All Required)</legend>
             {[
               "No Ghosting: I will stay reachable on Discord or WhatsApp, communicate delays honestly, and never ghost the team or clients.",
-              "Notice Before Leaving: I will inform a Founder or Board member before leaving or stepping down—never abandoning tasks without notice.",
+              "Notice Before Leaving: I will inform a Founder or Board member before leaving or stepping down, never abandoning tasks without notice.",
               "Payment Rules: I understand Stargame Studio's per-task payment system ($5 base per completed task, $0.50 cancelled-task deduction, and Owed Payment tracking) and will not demand unagreed or premature payouts.",
               "No Threats or Unlawful Takedowns: I will not threaten frivolous lawsuits or abrupt takedowns of credited/paid studio work. Any credit update, removal request, or dispute will be handled respectfully via stargamestudioofficial@gmail.com.",
               "100% Human-Made Work & 13+ Confirmation: I confirm I am at least 13 years old and every creative piece I submit is 100% my own human-made work (never AI-generated or stolen).",
@@ -374,7 +374,7 @@ function ApplyPage() {
           {status === "error" && (
             <div className="rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-xs text-destructive">
               <p>{errMsg}</p>
-              <a href={`mailto:${STUDIO.email}?subject=Application%20—%20${encodeURIComponent(role)}`} className="mt-1 inline-flex items-center gap-1 font-bold text-primary underline">
+              <a href={`mailto:${STUDIO.email}?subject=Application%20, %20${encodeURIComponent(role)}`} className="mt-1 inline-flex items-center gap-1 font-bold text-primary underline">
                 <Mail className="h-3.5 w-3.5" /> Email {STUDIO.email} directly
               </a>
             </div>

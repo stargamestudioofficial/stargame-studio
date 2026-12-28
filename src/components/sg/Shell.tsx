@@ -21,6 +21,7 @@ import { NAV, STUDIO, STUDIO_ASSETS, artFor, type Page, type Section } from "@/c
 import { useI18n } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
 import { trackEvent } from "@/lib/analytics";
+import { useStudioIcon } from "@/lib/season";
 
 const SECTION_ICONS: Record<NonNullable<Section["icon"]>, typeof Sparkles> = {
   palette: Palette,
@@ -37,6 +38,7 @@ const SECTION_ICONS: Record<NonNullable<Section["icon"]>, typeof Sparkles> = {
 
 export function SiteAnnouncementBar() {
   const { siteBanner } = useAuth();
+  const studioIcon = useStudioIcon();
   const [dismissedAt, setDismissedAt] = useState<string>("");
 
   if (!siteBanner.active || !siteBanner.message.trim() || dismissedAt === siteBanner.updatedAt) {
@@ -55,7 +57,7 @@ export function SiteAnnouncementBar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
           <img
-            src={STUDIO_ASSETS.logo.src}
+            src={studioIcon}
             alt="Official Stargame Studio"
             className="h-5 w-5 shrink-0 rounded-full border border-primary object-cover"
           />
@@ -77,20 +79,21 @@ export function SiteAnnouncementBar() {
 
 export function SiteFooterNav() {
   const { t } = useI18n();
+  const studioIcon = useStudioIcon();
 
   return (
     <footer className="sg-theme border-t border-border bg-background px-5 py-10 text-foreground sm:px-6">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-center gap-3">
           <img
-            src={STUDIO_ASSETS.logo.src}
+            src={studioIcon}
             alt={STUDIO_ASSETS.logo.alt}
             className="h-10 w-10 rounded-full border border-primary/40 object-cover"
             loading="lazy"
           />
           <div>
             <p className="sg-display text-xl text-primary">{STUDIO.name}</p>
-            <p className="text-xs text-muted-foreground">Managed in Trinidad & Tobago and the Netherlands · Worldwide Clients</p>
+            <p className="text-xs text-muted-foreground">International Creative & Game Studio · Worldwide Clients</p>
           </div>
         </div>
         <p className="mt-3 max-w-xl text-sm text-muted-foreground">{STUDIO.tagline}</p>
@@ -122,9 +125,12 @@ export function SiteFooterNav() {
         </div>
 
         <p className="mt-5 text-xs text-muted-foreground">
-          Email:{" "}
+          Commissions:{" "}
           <a href={`mailto:${STUDIO.email}`} className="text-primary hover:underline">
             {STUDIO.email}
+          </a>{" "}· Support:{" "}
+          <a href={`mailto:${STUDIO.emails.support}`} className="text-primary hover:underline">
+            {STUDIO.emails.support}
           </a>{" "}
           · Founder: Lionel (TT) · Co-Founders: Damian (NL) & Charlie (PL)
         </p>
@@ -135,13 +141,14 @@ export function SiteFooterNav() {
 
 export function Shell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const studioIcon = useStudioIcon();
   const { t } = useI18n();
   const { user } = useAuth();
   const pathname = useRouterState({ select: (r) => r.location.pathname });
 
   return (
     <div
-      className="sg-theme min-h-screen bg-background bg-cover bg-center text-foreground"
+      className="sg-theme min-h-screen overflow-x-hidden bg-background bg-cover bg-center text-foreground"
       style={{
         backgroundImage: `linear-gradient(color-mix(in oklab, var(--background) 84%, transparent), color-mix(in oklab, var(--background) 94%, transparent)), url(${artFor(pathname + "bg")})`,
       }}
@@ -151,7 +158,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-2 shrink-0" onClick={() => setMenuOpen(false)}>
             <img
-              src={STUDIO_ASSETS.logo.src}
+              src={studioIcon}
               alt={STUDIO_ASSETS.logo.alt}
               className="h-9 w-9 rounded-full border border-primary/50 object-cover"
             />
@@ -352,7 +359,7 @@ export function PageBody({ page }: { page: Page }) {
       <div className="mt-12 rounded-xl border border-primary/30 bg-card/90 p-5 sm:p-6">
         <div className="flex items-center gap-3">
           <img
-            src={STUDIO_ASSETS.logo.src}
+            src={studioIcon}
             alt={STUDIO_ASSETS.logo.alt}
             className="h-10 w-10 rounded-full border border-primary/40 object-cover"
             loading="lazy"

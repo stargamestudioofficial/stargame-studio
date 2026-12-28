@@ -1,6 +1,6 @@
 export const SITE_URL =
   (typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_SITE_URL) ||
-  "https://stargamestudio.lovable.app";
+  "https://sgstudio.dpdns.org";
 
 export function absUrl(path: string) {
   if (/^https?:\/\//.test(path)) return path;
@@ -15,9 +15,9 @@ export const STUDIO = {
   name: "Stargame Studio",
   shortName: "SG Studio",
   alt: ["SG Studio", "SG", "Stargame", "Stargame Studios"],
-  country: "Trinidad and Tobago & Netherlands",
+  country: "International",
   regions: ["Trinidad and Tobago", "Netherlands", "Poland (Co-Founder)"],
-  tagline: "Original human-crafted art, Roblox UGC, Discord bots, and affordable design—managed across Trinidad & Tobago and the Netherlands.",
+  tagline: "International creative and game studio: 100% human-made art, music, Roblox games, UGCs, and budget-friendly design.",
   leadership: [
     { name: "Lionel", handle: "ironlion390", role: "Founder", country: "Trinidad and Tobago" },
     { name: "Damian", handle: "niamaru87", role: "Co-Founder", country: "Netherlands" },
@@ -25,12 +25,18 @@ export const STUDIO = {
     { name: "Mariel", handle: "SGS Design Dept", role: "Chief Designer", country: "International" },
   ],
   discord: [
-    "Lionel — ironlion390 (Founder, Trinidad & Tobago)",
-    "Damian — niamaru87 (Co-Founder, Netherlands)",
-    "Charlie — peachu.dev (Co-Founder #2, Poland)",
+    "Lionel, ironlion390 (Founder, Trinidad & Tobago)",
+    "Damian, niamaru87 (Co-Founder, Netherlands)",
+    "Charlie, peachu.dev (Co-Founder #2, Poland)",
     "Mariel (Chief Designer, SGS Design Dept)",
   ],
   email: ADMIN_EMAIL,
+  emails: {
+    general: ADMIN_EMAIL,
+    support: "support.sgstudio@gmail.com",
+    notifyTeam: "notifyteam.sgstudio@gmail.com",
+    activity: "activity.sgstudio@gmail.com",
+  },
   discordInvite: "https://discord.gg/Sbv3XKDbrP",
   discordAltInvite: "https://discord.gg/UbQDpQUGE",
   whatsappCommunity: "https://chat.whatsapp.com/KXdiXEopDN84pGERVFOcQe",
@@ -140,7 +146,7 @@ export const STUDIO_ASSETS = {
   charKilo: {
     src: "/site-assets/img/drive-char-kilo.webp",
     alt: "Kilo (Star Keeper) official StarCity character sheet",
-    title: "Kilo — Star Keeper",
+    title: "Kilo, Star Keeper",
     artist: "Stargame Studio",
     project: "StarCity",
     aspect: "wide" as const,
@@ -148,7 +154,7 @@ export const STUDIO_ASSETS = {
   charAlva: {
     src: "/site-assets/img/drive-char-alva.webp",
     alt: "Alva the Unknown Witch official StarCity character reference sheet by Correll",
-    title: "Alva — The Unknown Witch",
+    title: "Alva, The Unknown Witch",
     artist: "Correll",
     project: "StarCity",
     aspect: "square" as const,
@@ -164,7 +170,7 @@ export const STUDIO_ASSETS = {
   charByakko: {
     src: "/site-assets/img/drive-char-byakko.webp",
     alt: "Byakko Nekomata official StarCity character sheet",
-    title: "Byakko — Nekomata",
+    title: "Byakko, Nekomata",
     artist: "Stargame Studio",
     project: "StarCity",
     aspect: "square" as const,
@@ -273,7 +279,7 @@ export const SERVICES: Page[] = [
     description:
       "Affordable custom flyers, logos, PFPs, posters, thumbnails, and social graphics drawn by real human artists at Stargame Studio (SG) from US$5–$10 (or 400–800 Robux).",
     intro:
-      "Looking for affordable design without settling for messy AI generators? Our human artists draw custom flyers, logos, PFPs, thumbnails, banners, and brand graphics starting as low as US$5–$10—and we work with your budget.",
+      "Looking for affordable design without settling for messy AI generators? Our human artists draw custom flyers, logos, PFPs, thumbnails, banners, and brand graphics starting as low as US$5–$10, and we work with your budget.",
     banner: STUDIO_ASSETS.starCityBanner,
     gallery: [STUDIO_ASSETS.logo, STUDIO_ASSETS.communityIcon, STUDIO_ASSETS.clothingIcon],
     startingPrice: "From US$5–$10 / design (400–800 Robux)",
@@ -295,11 +301,11 @@ export const SERVICES: Page[] = [
         h: "How ordering works",
         icon: "check",
         p: [
-          "Commissions are open 24/7. Send your idea via our commission form, Discord, WhatsApp Community, or email. We confirm the scope, price (USD or Robux), and turnaround upfront—with drafts to review before final delivery.",
+          "Commissions are open 24/7. Send your idea via our commission form, Discord, WhatsApp Community, or email. We confirm the scope, price (USD or Robux), and turnaround upfront, with drafts to review before final delivery.",
         ],
       },
       {
-        h: "Managed in Trinidad & Tobago and the Netherlands",
+        h: "International Studio, Worldwide Clients",
         icon: "globe",
         p: [
           "Our leadership spans Trinidad & Tobago, the Netherlands, and Poland, serving clients across the Caribbean, Europe, and worldwide with clear USD, TTD, EUR, and PHP estimates.",
@@ -358,7 +364,7 @@ export const SERVICES: Page[] = [
     description:
       "Commission Stargame Studio (SG) for custom 3D Roblox UGC accessories, 2D shirts and pants, game icons, thumbnails, UI, and skyboxes. Official Roblox Group 32487083 & Stargame Studio UGCs.",
     intro:
-      "Our core Roblox focus is custom 3D UGC accessories (browse Stargame Studio UGCs on Roblox!), 2D clothing drops, and standout game visuals—alongside our studio worlds StarCity, The Outbreak, and Starry Simulator.",
+      "Our core Roblox focus is custom 3D UGC accessories (browse Stargame Studio UGCs on Roblox!), 2D clothing drops, and standout game visuals, alongside our studio worlds StarCity, The Outbreak, and Starry Simulator.",
     banner: STUDIO_ASSETS.outbreakThumb,
     gallery: [STUDIO_ASSETS.starrySim, STUDIO_ASSETS.clothingIcon, STUDIO_ASSETS.charKilo],
     startingPrice: "Icons & clothing from US$5–$10 (400–800 Robux)",
@@ -416,7 +422,7 @@ export const PAGES = {
   about: {
     slug: "about",
     title: "About Stargame Studio (SG)",
-    metaTitle: "About Stargame Studio (SG / SG Studio) — Trinidad & Tobago & Netherlands",
+    metaTitle: "About Stargame Studio (SG / SG Studio), Trinidad & Tobago & Netherlands",
     description:
       "Meet Stargame Studio (SG): an independent art, design, Roblox UGC, and tech collective managed across Trinidad & Tobago and the Netherlands.",
     intro:
@@ -431,10 +437,10 @@ export const PAGES = {
           "Stargame Studio is led by Founder Lionel (ironlion390, Trinidad & Tobago), Co-Founder Damian (niamaru87, Netherlands), and Co-Founder #2 Charlie (peachu.dev, Poland), alongside Chief Designer Mariel leading the SGS Design Dept.",
         ],
         list: [
-          "Founder: Lionel (ironlion390) — Trinidad & Tobago",
-          "Co-Founder: Damian (niamaru87) — Netherlands",
-          "Co-Founder #2: Charlie (peachu.dev) — Poland",
-          "Chief Designer: Mariel — SGS Design Dept (co-founded 2025 by Cige & Lionel)",
+          "Founder: Lionel (ironlion390), Trinidad & Tobago",
+          "Co-Founder: Damian (niamaru87), Netherlands",
+          "Co-Founder #2: Charlie (peachu.dev), Poland",
+          "Chief Designer: Mariel, SGS Design Dept (co-founded 2025 by Cige & Lionel)",
         ],
       },
       {
@@ -454,7 +460,7 @@ export const PAGES = {
         h: "Our strict human-art policy",
         icon: "shield",
         p: [
-          "We never pass off AI-generated images as original art. AI is only permitted internally for mundane proofreading or formatting—every illustration, logo, medal, and asset you receive is crafted by a human artist.",
+          "We never pass off AI-generated images as original art. AI is only permitted internally for mundane proofreading or formatting, every illustration, logo, medal, and asset you receive is crafted by a human artist.",
         ],
       },
     ],
@@ -494,11 +500,11 @@ export const PAGES = {
   investors: {
     slug: "investors",
     title: "For Partners & Investors",
-    metaTitle: "Partner or Invest in Stargame Studio — Caribbean & European Creative Studio",
+    metaTitle: "Partner or Invest in Stargame Studio, Caribbean & European Creative Studio",
     description:
       "Stargame Studio is a growing creative collective managed across Trinidad & Tobago and the Netherlands, spanning human-made commissions, Roblox UGC, Discord bots, and future retail.",
     intro:
-      "Stargame Studio is building a scalable international creative and tech brand—combining a global human-made commission pipeline, Roblox UGC & 2D fashion, Discord/web software, and a roadmap toward physical merchandise and a studio storefront.",
+      "Stargame Studio is building a scalable international creative and tech brand, combining a global human-made commission pipeline, Roblox UGC & 2D fashion, Discord/web software, and a roadmap toward physical merchandise and a studio storefront.",
     banner: STUDIO_ASSETS.starCityBanner,
     gallery: [STUDIO_ASSETS.logo, STUDIO_ASSETS.outbreakThumb, STUDIO_ASSETS.communityIcon],
     sections: [
@@ -525,7 +531,7 @@ export const PAGES = {
   education: {
     slug: "education",
     title: "Cybersecurity & Tech Education (Coming Soon)",
-    metaTitle: "Cybersecurity & Tech Education — Coming Soon | Stargame Studio",
+    metaTitle: "Cybersecurity & Tech Education, Coming Soon | Stargame Studio",
     description:
       "Practical cybersecurity and digital literacy lessons from Stargame Studio Secure Labs for gamers, students, and young creators.",
     intro:
@@ -536,7 +542,7 @@ export const PAGES = {
       {
         h: "Planned Secure Labs topics",
         icon: "shield",
-        p: ["Practical habits anyone can apply right away—zero confusing jargon."],
+        p: ["Practical habits anyone can apply right away, zero confusing jargon."],
         list: [
           "Locking down Roblox, Discord, and Gmail accounts",
           "Spotting phishing links, cookie loggers, and alt-account scams",
@@ -559,9 +565,9 @@ export const PAGES = {
     title: "Affordable Human Art vs AI Generators",
     metaTitle: "Affordable Human Artists vs AI Art Generators (From $5–$10) | Stargame Studio",
     description:
-      "Thinking of using an AI art generator because you need cheap design? Stargame Studio offers real human artists starting from US$5–$10—accurate text, print-ready files, and real revisions.",
+      "Thinking of using an AI art generator because you need cheap design? Stargame Studio offers real human artists starting from US$5–$10, accurate text, print-ready files, and real revisions.",
     intro:
-      "Most people turn to AI generators because they think real artists are too expensive. At Stargame Studio, human-drawn designs start at just US$5–$10—so you get real originality without AI artifacts.",
+      "Most people turn to AI generators because they think real artists are too expensive. At Stargame Studio, human-drawn designs start at just US$5–$10, so you get real originality without AI artifacts.",
     banner: STUDIO_ASSETS.teamBanner,
     gallery: [STUDIO_ASSETS.charKilo, STUDIO_ASSETS.charAlva, STUDIO_ASSETS.wasteAketa],
     sections: [
@@ -570,7 +576,7 @@ export const PAGES = {
         icon: "check",
         p: ["Every pixel, letter, and character detail is drawn and verified by a human."],
         list: [
-          "Exact spelling, dates, sponsor logos, and race distances—never garbled AI text",
+          "Exact spelling, dates, sponsor logos, and race distances, never garbled AI text",
           "Consistent original characters across banners, icons, comics, and merch",
           "Print-ready and factory-ready files for printers and 5K medal makers",
           "Real revisions with an artist who listens to your exact feedback",
@@ -607,19 +613,30 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Yes! Browsing our artwork gallery, services, pricing calculator, FAQ, and commission form is 100% open to guests. Creating a free 13+ account unlocks the Community Feed, Direct Messages Inbox, Updates Inbox, and customizable public profiles.",
   },
   {
-    q: "What if I don't have Discord—how can I contact you?",
+    q: "What if I don't have Discord, how can I contact you?",
     a: "Join our WhatsApp Community (chat.whatsapp.com/KXdiXEopDN84pGERVFOcQe), message our official verified account in the Inbox tab, email stargamestudioofficial@gmail.com, or submit a brief on our Commission page.",
   },
 ];
 
+export const SG_EMOJIS = [
+  { id: "sg-happy", label: "SG Happy", src: "/site-assets/emojis/sg-happy.webp" },
+  { id: "sg-thumbsup", label: "SG Thumbs Up", src: "/site-assets/emojis/sg-thumbsup.webp" },
+  { id: "sg-peek", label: "SG Peek", src: "/site-assets/emojis/sg-peek.webp" },
+  { id: "sg-shh", label: "SG Shh", src: "/site-assets/emojis/sg-shh.webp" },
+  { id: "sg-plead", label: "SG Plead", src: "/site-assets/emojis/sg-plead.webp" },
+  { id: "sg-huh", label: "SG Huh", src: "/site-assets/emojis/sg-huh.webp" },
+  { id: "sg-phone", label: "SG Phone", src: "/site-assets/emojis/sg-phone.webp" },
+  { id: "sg-pride-question", label: "SG Pride ?", src: "/site-assets/emojis/sg-pride-question.webp" },
+  { id: "sg-stare", label: "SG Stare", src: "/site-assets/emojis/sg-stare.webp" },
+] as const;
+
 export const NAV = [
+  { to: "/announcements", labelKey: "nav.announcements", label: "Announcements" },
   { to: "/artwork", labelKey: "nav.artwork", label: "Artwork" },
   { to: "/animations", labelKey: "nav.animations", label: "Animations" },
   { to: "/services", labelKey: "nav.services", label: "Services" },
   { to: "/roles", labelKey: "nav.roles", label: "Roles & Pay" },
   { to: "/apply", labelKey: "nav.apply", label: "Apply" },
-  { to: "/store", labelKey: "nav.store", label: "Merch Store" },
-  { to: "/bots", labelKey: "nav.bots", label: "Discord Bots" },
   { to: "/feed", labelKey: "nav.feed", label: "Feed" },
   { to: "/inbox", labelKey: "nav.inbox", label: "Inbox" },
   { to: "/about", labelKey: "nav.about", label: "About" },
@@ -665,7 +682,7 @@ export function pageHead(p: {
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonical },
       { property: "og:image", content: ogImage },
-      { property: "og:image:alt", content: `${STUDIO.name} — ${p.metaTitle}` },
+      { property: "og:image:alt", content: `${STUDIO.name}, ${p.metaTitle}` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@SGStudioTeam" },
       { name: "twitter:title", content: p.metaTitle },
@@ -734,6 +751,33 @@ export const WEBSITE_LD = {
   url: absUrl("/"),
   inLanguage: ["en", "es", "fr", "pt", "de", "ru", "ja", "ko", "zh-CN", "ar", "hi", "tl"],
   publisher: { "@id": `${absUrl("/")}#organization` },
+};
+
+export const FAQ_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
+export const SERVICE_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${absUrl("/services")}#service`,
+  name: `${STUDIO.name} Commissions & Game Dev`,
+  url: absUrl("/services"),
+  provider: { "@id": `${absUrl("/")}#organization` },
+  areaServed: "Worldwide",
+  availableLanguage: ["English", "Spanish", "French", "Portuguese", "German", "Russian", "Japanese", "Korean", "Chinese", "Arabic", "Hindi", "Tagalog"],
+  priceRange: "US$5 - US$10+ (400 - 800+ Robux)",
+  description:
+    "100% human-made graphic design, flyers, 5K finisher medals, original music, 2D animation, Roblox UGCs, and PC/Roblox game development.",
 };
 
 export const ART_BG = [

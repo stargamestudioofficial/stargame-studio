@@ -6,7 +6,7 @@ import { breadcrumbLd, pageHead } from "@/content/site";
 export const Route = createFileRoute("/animations")({
   head: () =>
     pageHead({
-      metaTitle: "Animations — Stargame Studio (SG Studio)",
+      metaTitle: "Animations, Stargame Studio (SG Studio)",
       description:
         "Watch Stargame Studio's hand-drawn 2D project animations including the Willow Tree Multi-Project Trailer, and apply to join us as a 2D animator.",
       path: "/animations",
@@ -33,7 +33,7 @@ function AnimationsPage() {
       <section className="mt-8 rounded-2xl border border-border bg-card p-6 text-left">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="sg-display text-xl text-primary sm:text-2xl">Willow Tree Animation — Multi-Project Trailer</h2>
+            <h2 className="sg-display text-xl text-primary sm:text-2xl">Willow Tree Animation, Multi-Project Trailer</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Featuring characters and worlds across StarCity, The Outbreak, Savior, and Starry Simulator (1:46).
             </p>
@@ -50,7 +50,7 @@ function AnimationsPage() {
             playsInline
             poster="/site-assets/video/willow-tree-poster.webp"
             className="aspect-video w-full"
-            aria-label="Willow Tree Animation — Stargame Studio Multi-Project Trailer (flashing lights warning)"
+            aria-label="Willow Tree Animation, Stargame Studio Multi-Project Trailer (flashing lights warning)"
           >
             <source src="/site-assets/video/willow-tree-trailer.mp4" type="video/mp4" />
             Your browser does not support HTML5 video.
@@ -64,7 +64,7 @@ function AnimationsPage() {
           <h2 className="sg-display text-xl">We&apos;re hiring a 2D Animator</h2>
         </div>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          We&apos;re looking for a 2D animator to help create future trailers, character shorts, and game cutscenes for Stargame Studio. All studio animation is 100% hand-drawn—no AI-generated animation.
+          We&apos;re looking for a 2D animator to help create future trailers, character shorts, and game cutscenes for Stargame Studio. All studio animation is 100% hand-drawn, no AI-generated animation.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-6">
           <a

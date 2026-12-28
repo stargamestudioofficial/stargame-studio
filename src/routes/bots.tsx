@@ -54,7 +54,7 @@ const FREE_BOTS = [
   {
     name: "SG Gatekeeper",
     tag: "Free Tier",
-    desc: "Secure server verification & rules onboarding—new members read and acknowledge rules before unlocking channels.",
+    desc: "Secure server verification & rules onboarding, new members read and acknowledge rules before unlocking channels.",
     commands: ["/setup-rules", "/verify-panel"],
   },
 ];
@@ -80,7 +80,7 @@ function BotsPage() {
       <div className="max-w-3xl text-left">
         <h1 className="sg-display text-3xl text-primary sm:text-5xl">Discord Bots</h1>
         <p className="mt-4 text-sm text-muted-foreground sm:text-base">
-          Stargame Studio&apos;s own Discord &amp; Roblox bot suite—built to manage moderation, tickets, Roblox verification, staff quotas, and social alerts from one dashboard.
+          Stargame Studio&apos;s own Discord &amp; Roblox bot suite, built to manage moderation, tickets, Roblox verification, staff quotas, and social alerts from one dashboard.
         </p>
       </div>
 

@@ -21,7 +21,7 @@ export const Route = createFileRoute("/commission")({
   }),
   head: () =>
     pageHead({
-      metaTitle: "Request a Commission | Stargame Studio — Human-Made Art",
+      metaTitle: "Request a Commission | Stargame Studio, Human-Made Art",
       description:
         "Order custom Roblox art, UGC accessories, 2D clothing, flyers, logos, and 5K race medals from Stargame Studio. Requests go directly to stargamestudioofficial@gmail.com.",
       path: "/commission",
@@ -68,11 +68,12 @@ function CommissionPage() {
 
     // 1. Direct email delivery to stargamestudioofficial@gmail.com via FormSubmit AJAX
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${STUDIO.email}`, {
+      const targetEmail = f.requestType === "support" ? STUDIO.emails.support : STUDIO.emails.general;
+      const res = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: `[Stargame Studio Commission] ${f.service} — ${f.name}`,
+          _subject: `[Stargame Studio Commission] ${f.service}, ${f.name}`,
           _replyto: f.email,
           _template: "table",
           Name: f.name,
@@ -199,6 +200,13 @@ function CommissionPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
+          <label className="text-sm font-medium">
+            Request Type *
+            <select name="requestType" className={field} defaultValue="commission">
+              <option value="commission">Commission / Design Order (stargamestudioofficial@gmail.com)</option>
+              <option value="support">Support / Help Request (support.sgstudio@gmail.com)</option>
+            </select>
+          </label>
           <label className="text-sm font-medium">
             {t("commission.service")} *
             <select name="service" defaultValue={search.service ?? SERVICES[0].title} className={field}>

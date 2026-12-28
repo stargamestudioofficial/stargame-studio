@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, Copy, CreditCard, ExternalLink, Sparkles } from "lucide-react";
+import { Check, Copy, CreditCard, ExternalLink, Gift, Mail, Sparkles } from "lucide-react";
 import { Shell } from "@/components/sg/Shell";
 import { STUDIO, STUDIO_ASSETS, breadcrumbLd, pageHead } from "@/content/site";
 import { useI18n } from "@/lib/i18n";
@@ -22,12 +22,14 @@ const SYMBOL: Record<Currency, string> = { USD: "US$", TTD: "TT$", EUR: "€", P
 const fmt = (usd: number, c: Currency) =>
   `${SYMBOL[c]}${convert(usd, c).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+const ROBUX_GAMEPASS_URL = "https://www.roblox.com/games/88425766393203/Starry-Simulator#!/store";
+
 export const Route = createFileRoute("/pay")({
   head: () =>
     pageHead({
-      metaTitle: "Pricing & Payment Calculator | Stargame Studio",
+      metaTitle: "Payments, Pricing & Donations | Stargame Studio",
       description:
-        "Transparent commission pricing from US$10 per design (US$5 each for 6+ designs). Live estimates in USD, TTD, EUR, and PHP for worldwide clients.",
+        "Pay with Robux via our official Roblox Gamepass, contact us for USD payments, or support Stargame Studio with a $10–$100 Roblox Gift Card donation. Transparent international pricing.",
       path: "/pay",
       jsonLd: [
         breadcrumbLd([
@@ -57,38 +59,85 @@ function PayPage() {
   async function copyQuoteAndOpenDiscord() {
     const summary =
       mode === "designs"
-        ? `Stargame Studio Quote — ${safeQty} design(s) at US$${unitPrice(safeQty)} each${discount ? ` (${Math.round(discount * 100)}% promo ${code.trim().toUpperCase()})` : ""} = ${fmt(total, "USD")}`
-        : `Stargame Studio Custom Quote — ${fmt(total, "USD")}${discount ? ` (${Math.round(discount * 100)}% promo ${code.trim().toUpperCase()})` : ""}`;
+        ? `Stargame Studio Quote, ${safeQty} design(s) at US$${unitPrice(safeQty)} each${discount ? ` (${Math.round(discount * 100)}% promo ${code.trim().toUpperCase()})` : ""} = ${fmt(total, "USD")}`
+        : `Stargame Studio Custom Quote, ${fmt(total, "USD")}${discount ? ` (${Math.round(discount * 100)}% promo ${code.trim().toUpperCase()})` : ""}`;
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Fallback ignored if clipboard blocked
-    }
+    } catch {}
     window.open(STUDIO.discordInvite, "_blank", "noopener,noreferrer");
   }
 
   return (
     <Shell>
-      <div className="flex items-center gap-3">
-        <img
-          src={STUDIO_ASSETS.clothingIcon.src}
-          alt={STUDIO_ASSETS.clothingIcon.alt}
-          className="h-12 w-12 rounded-xl border border-primary/40 object-cover"
-        />
-        <div>
-          <h1 className="sg-display text-3xl text-primary md:text-5xl">{t("pay.heading")}</h1>
+      <div className="max-w-3xl text-left">
+        <div className="flex items-center gap-3">
+          <img
+            src={STUDIO_ASSETS.clothingIcon.src}
+            alt={STUDIO_ASSETS.clothingIcon.alt}
+            className="h-12 w-12 rounded-xl border border-primary/40 object-cover"
+          />
+          <h1 className="sg-display text-3xl text-primary md:text-5xl">Payments &amp; Donations</h1>
+        </div>
+        <p className="mt-4 leading-relaxed text-muted-foreground">
+          We serve clients internationally and accept both <strong className="text-foreground">Robux</strong> and <strong className="text-foreground">USD</strong>. Standard designs are{" "}
+          <strong className="text-foreground">US${BASE_PRICE_USD} (800 Robux) each</strong>, or{" "}
+          <strong className="text-foreground">US${BULK_PRICE_USD} (400 Robux) each</strong> when ordering {BULK_MIN + 1}+ designs.
+        </p>
+      </div>
+
+      {/* Clear Payment & Donation Options */}
+      <div className="mt-8 grid gap-4 md:grid-cols-3 text-left">
+        <div className="rounded-xl border border-primary/60 bg-card p-6 flex flex-col justify-between">
+          <div>
+            <h2 className="sg-display text-lg text-primary">Robux Payments</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Paying in Robux for any commission, product, or donation? Purchase directly through our official Roblox Gamepass store.
+            </p>
+          </div>
+          <a
+            href={ROBUX_GAMEPASS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground hover:opacity-90"
+          >
+            Open Roblox Gamepass <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <div className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between">
+          <div>
+            <h2 className="sg-display text-lg text-primary">USD Payments</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Paying in USD (or local currency equivalent)? Contact us directly so we can confirm your quote and send payment details.
+            </p>
+          </div>
+          <a
+            href={`mailto:${STUDIO.email}?subject=USD%20Payment%20%E2%80%94%20Stargame%20Studio`}
+            className="mt-4 inline-flex items-center justify-center gap-2 rounded-lg border border-primary/60 px-4 py-2.5 text-xs font-bold text-primary hover:bg-primary/10"
+          >
+            <Mail className="h-3.5 w-3.5" /> Contact Us for USD
+          </a>
+        </div>
+
+        <div className="rounded-xl border border-border bg-card p-6 flex flex-col justify-between">
+          <div>
+            <h2 className="sg-display text-lg text-primary">Roblox Donations</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Want to donate and support Stargame Studio? Send a <strong className="text-foreground">Roblox Gift Card code ($10 to $100)</strong> via Discord (message a Founder) or email us.
+            </p>
+          </div>
+          <a
+            href={`mailto:${STUDIO.email}?subject=Roblox%20Gift%20Card%20Donation%20(%2410-%24100)`}
+            className="mt-4 inline-flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-2.5 text-xs font-bold text-foreground hover:border-primary hover:text-primary"
+          >
+            <Gift className="h-3.5 w-3.5" /> Send Gift Card ($10–$100)
+          </a>
         </div>
       </div>
 
-      <p className="mt-5 leading-relaxed text-muted-foreground">
-        {t("pay.subtitle")} Standard designs are{" "}
-        <strong className="text-foreground">US${BASE_PRICE_USD} each</strong>, or{" "}
-        <strong className="text-foreground">US${BULK_PRICE_USD} each</strong> when you order more than{" "}
-        {BULK_MIN}.
-      </p>
-
+      {/* Interactive Price Estimator */}
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
         <button
           type="button"
@@ -114,9 +163,9 @@ function PayPage() {
         </button>
       </div>
 
-      <div className="mt-6 grid gap-4 rounded-xl border border-border bg-card p-6">
+      <div className="mt-4 grid gap-4 rounded-xl border border-border bg-card p-6 text-left">
         {mode === "designs" ? (
-          <label className="flex items-center justify-between gap-4">
+          <label className="flex items-center justify-between gap-4 text-sm">
             <span>{t("pay.numDesigns")}</span>
             <input
               type="number"
@@ -128,7 +177,7 @@ function PayPage() {
             />
           </label>
         ) : (
-          <label className="flex items-center justify-between gap-4">
+          <label className="flex items-center justify-between gap-4 text-sm">
             <span>{t("pay.quotedUsd")}</span>
             <input
               type="number"
@@ -147,7 +196,7 @@ function PayPage() {
           </label>
         )}
 
-        <label className="flex items-center justify-between gap-4">
+        <label className="flex items-center justify-between gap-4 text-sm">
           <span>{t("pay.discountCode")}</span>
           <input
             value={code}
@@ -163,14 +212,11 @@ function PayPage() {
           </p>
         )}
 
-        {mode === "designs" && (
-          <p className="text-sm text-muted-foreground">
-            {safeQty} × US${unitPrice(safeQty)} per design
-            {safeQty > BULK_MIN ? " (bulk rate active)" : ""}
-          </p>
-        )}
-
-        <div className="grid grid-cols-2 gap-2.5 border-t border-border pt-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 border-t border-border pt-4 sm:grid-cols-5">
+          <div className="rounded-lg border border-primary/50 bg-primary/10 px-3 py-2.5">
+            <p className="text-xs text-primary">Robux</p>
+            <p className="mt-0.5 font-bold text-foreground">{Math.round(total * 80).toLocaleString()} R$</p>
+          </div>
           {(Object.keys(RATES) as Currency[]).map((c) => (
             <div key={c} className="rounded-lg border border-border/60 bg-muted/70 px-3 py-2.5">
               <p className="text-xs text-muted-foreground">{c}</p>
@@ -178,13 +224,12 @@ function PayPage() {
             </div>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground">{t("pay.approxNote")}</p>
       </div>
 
-      <div className="mt-6 rounded-xl border border-primary/30 bg-card/80 p-5">
+      <div className="mt-6 rounded-xl border border-primary/30 bg-card/80 p-5 text-left">
         <div className="flex items-start gap-2.5 text-sm text-muted-foreground">
           <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-          <p>{t("pay.cardSoon")}</p>
+          <p>Use the Roblox Gamepass for Robux payments, or contact us directly for USD payments and custom budgets.</p>
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
@@ -209,8 +254,6 @@ function PayPage() {
           </button>
         </div>
       </div>
-
-      <p className="mt-4 text-sm text-muted-foreground">{t("pay.depositNote")}</p>
     </Shell>
   );
 }

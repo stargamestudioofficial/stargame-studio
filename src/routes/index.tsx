@@ -1,17 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertTriangle, Film } from "lucide-react";
 import { Shell } from "@/components/sg/Shell";
+import { PricingSection } from "@/components/sg/PricingSection";
 import { FULL_ARTWORK_ARCHIVE } from "@/content/artworkCatalog";
-import { ORG_LD, STUDIO, STUDIO_ASSETS, pageHead } from "@/content/site";
+import { FAQ_LD, ORG_LD, SERVICE_LD, STUDIO, STUDIO_ASSETS, WEBSITE_LD, pageHead } from "@/content/site";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      metaTitle: "Stargame Studio (SG Studio) — Roblox Games, Music, UGCs & Human-Made Art",
+      metaTitle: "Stargame Studio (SG Studio), Roblox Games, Music, UGCs & Human-Made Art",
       description:
         "Stargame Studio (SG Studio) is an independent game and creative agency managed from Trinidad & Tobago and the Netherlands. 100% human-made art, flyers, 5K medals, banners, original music, Roblox UGCs, and games.",
       path: "/",
-      jsonLd: [ORG_LD],
+      jsonLd: [ORG_LD, WEBSITE_LD, SERVICE_LD, FAQ_LD],
     }),
   component: HomePage,
 });
@@ -66,7 +67,7 @@ function HomePage() {
         <div className="rounded-xl border border-border bg-card p-6">
           <h2 className="sg-display text-lg text-primary">Commissions</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            US$10 (800 Robux) per single design, or US$5 (400 Robux) each when ordering 6+ designs. Code SG2026 takes 20% off.
+            Small designs &amp; PFPs from US$5, character sheets from US$15 (+$6 extra), icons &amp; banners from US$20 (+$4 detail), certificates US$100. 70% goes to the artist.
           </p>
         </div>
         <div className="rounded-xl border border-border bg-card p-6">
@@ -82,6 +83,8 @@ function HomePage() {
           </p>
         </div>
       </section>
+
+      <PricingSection />
 
       {/* Simple 3-step ordering guide */}
       <section className="mt-8 rounded-2xl border border-border bg-card p-6 text-left">
@@ -140,7 +143,7 @@ function HomePage() {
           <div>
             <div className="flex items-center gap-2 text-primary">
               <Film className="h-5 w-5" />
-              <h2 className="sg-display text-xl sm:text-2xl">Willow Tree Animation — Multi-Project Trailer</h2>
+              <h2 className="sg-display text-xl sm:text-2xl">Willow Tree Animation, Multi-Project Trailer</h2>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">StarCity · The Outbreak · Savior · Starry Simulator (1:46)</p>
           </div>
@@ -155,7 +158,7 @@ function HomePage() {
             playsInline
             poster="/site-assets/video/willow-tree-poster.webp"
             className="aspect-video w-full"
-            aria-label="Willow Tree Animation — Stargame Studio Multi-Project Trailer"
+            aria-label="Willow Tree Animation, Stargame Studio Multi-Project Trailer"
           >
             <source src="/site-assets/video/willow-tree-trailer.mp4" type="video/mp4" />
           </video>
@@ -167,6 +170,35 @@ function HomePage() {
           <Link to="/animations" className="text-sm font-semibold text-primary hover:underline">
             Open Animations &amp; Apply →
           </Link>
+        </div>
+      </section>
+
+      {/* Official Social Media & Content Hub */}
+      <section className="mt-10 rounded-2xl border border-border bg-card p-6 text-left">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div>
+            <h2 className="sg-display text-2xl text-primary">Follow Our Content Everywhere</h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Every official Stargame Studio page, speedpaints, game devlogs, animations, UGCs, and live community updates.
+            </p>
+          </div>
+          <Link to="/announcements" className="text-sm font-semibold text-primary hover:underline">
+            Read Official Announcements →
+          </Link>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {STUDIO.socials.map((s) => (
+            <a
+              key={s.name}
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-xl border border-border bg-background/70 p-4 transition-colors hover:border-primary"
+            >
+              <p className="text-sm font-bold text-foreground group-hover:text-primary">{s.name}</p>
+              <p className="mt-1 truncate text-xs text-muted-foreground">{s.handle}</p>
+            </a>
+          ))}
         </div>
       </section>
     </Shell>

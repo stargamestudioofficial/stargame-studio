@@ -7,7 +7,7 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/faq")({
   head: () =>
     pageHead({
-      metaTitle: "FAQ — Stargame Studio (SG), Trinidad and Tobago",
+      metaTitle: "FAQ, Stargame Studio (SG), Trinidad and Tobago",
       description:
         "Straight answers about Stargame Studio: who we are, commission pricing, 5K medal design, Roblox UGC & clothing, and our strict human-art policy.",
       path: "/faq",

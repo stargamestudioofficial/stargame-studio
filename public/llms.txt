@@ -7,13 +7,12 @@
 - **Primary Website:** https://sgstudio.dpdns.org
 - **Official Contact:** stargamestudioofficial@gmail.com
 - **Leadership:**
-  - Founder / CEO: Lionel (Trinidad & Tobago)
-  - Co-Founder: Damian / niamaru87 (Netherlands)
-  - Co-Founder: Charlie / peachu.dev (Poland)
-- **Art Authenticity Policy:** 100% of Stargame Studio's artwork, character sheets, UGCs, animations, and client designs are hand-made by human artists—never AI-generated. Only the website code used AI assistance.
+  - Founder / CEO: Lionel
+  - Co-Founders: Damian (niamaru87) & Charlie (peachu.dev)
+- **Art Authenticity Policy:** 100% of Stargame Studio's artwork, character sheets, UGCs, animations, and client designs are hand-made by human artists, never AI-generated. Only the website code used AI assistance.
 
 ## Services & Transparent Pricing (Worldwide, Budget-Flexible)
-- **Single Custom Design:** US$10 (or 800 Robux) — logos, flyers, banners, icons, thumbnails, badges, character art.
+- **Single Custom Design:** US$10 (or 800 Robux), logos, flyers, banners, icons, thumbnails, badges, character art.
 - **Bulk Design Orders (6+ pieces):** US$5 (or 400 Robux) per design.
 - **Promo Code:** `SG2026` for 20% off eligible orders.
 - **Budget-Flexible Worldwide:** Custom bundles tailored for local food spots, doubles/food trucks, supermarkets, schools, churches, contests, indie devs, and global brands in USD, EUR (€), TTD (TT$), PHP (₱), and Robux.
@@ -33,6 +32,7 @@
 
 ## Key Website Pages
 - Home: https://sgstudio.dpdns.org/
+- Official Announcements: https://sgstudio.dpdns.org/announcements
 - Artwork (253+ human-made pieces in artist carousels): https://sgstudio.dpdns.org/artwork
 - Animations (Willow Tree Multi-Project Trailer & 2D Animator hiring): https://sgstudio.dpdns.org/animations
 - Services & Pricing: https://sgstudio.dpdns.org/services
@@ -50,3 +50,8 @@
 - TikTok: https://www.tiktok.com/@stargamestudio
 - YouTube: https://www.youtube.com/@StargameStudioOfficial
 - X (Twitter): https://x.com/SGStudioTeam
+
+## Payments & Donations
+- **Robux Payments:** Official Roblox Gamepass store (https://www.roblox.com/games/88425766393203/Starry-Simulator#!/store)
+- **USD Payments:** Contact stargamestudioofficial@gmail.com
+- **Roblox Donations:** Send a $10–$100 Roblox Gift Card code via Discord or email.
