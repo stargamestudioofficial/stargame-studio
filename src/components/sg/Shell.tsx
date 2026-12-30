@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { LanguagePicker } from "./LanguagePicker";
+import { SearchBar } from "./SearchBar";
 import { NAV, STUDIO, STUDIO_ASSETS, artFor, type Page, type Section } from "@/content/site";
 import { useI18n } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
@@ -186,6 +187,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
           {/* Right controls: Language picker, Sign In, and 3-line Menu button (on ALL screen sizes) */}
           <div className="flex shrink-0 items-center gap-2">
+            <SearchBar />
             <LanguagePicker />
             {user ? (
               <Link
@@ -257,7 +259,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </header>
 
       <main className="mx-auto w-full max-w-5xl px-3 py-8 sm:px-6 md:py-12">
-        <div className="rounded-2xl border border-border bg-background/85 p-4 shadow-2xl backdrop-blur sm:p-7 md:p-10">
+        <div className="rounded-2xl bg-background/35 p-4 backdrop-blur-md sm:p-7 md:p-10">
           {children}
         </div>
       </main>

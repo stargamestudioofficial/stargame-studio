@@ -18,6 +18,7 @@ import { AuthProvider } from "../lib/auth";
 import { initGA4, trackPageView } from "../lib/analytics";
 import { IntroAndLoader } from "../components/sg/IntroAndLoader";
 import { AccessibilityAndConsent } from "../components/sg/AccessibilityBar";
+import { OfflineToast } from "../components/sg/OfflineToast";
 
 function NotFoundComponent() {
   return (
@@ -149,6 +150,9 @@ function AnalyticsTracker() {
   const pathname = useRouterState({ select: (r) => r.location.pathname });
   useEffect(() => {
     initGA4();
+    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
   }, []);
   useEffect(() => {
     trackPageView(pathname);
@@ -157,6 +161,7 @@ function AnalyticsTracker() {
     <>
       <IntroAndLoader routeKey={pathname} isHome={pathname === "/"} />
       <AccessibilityAndConsent />
+      <OfflineToast />
     </>
   );
 }

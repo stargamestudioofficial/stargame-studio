@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#161128" />
+  <title>404 Offline — Stargame Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 20% 20%, #2a1e4d 0%, #120d22 55%, #090614 100%);
+      color: #f4f1ff;
+      font-family: "Comfortaa", system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(22, 16, 43, 0.92);
+      border: 1px solid #3c2f63;
+      border-radius: 20px;
+      padding: 32px;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 2px solid #facc15;
+      object-fit: cover;
+    }
+    .brand span {
+      font-family: "Hachi Maru Pop", "Comfortaa", cursive;
+      color: #facc15;
+      font-size: 18px;
+    }
+    .code {
+      font-family: "Hachi Maru Pop", "Comfortaa", cursive;
+      font-size: 56px;
+      line-height: 1;
+      color: #facc15;
+    }
+    h1 {
+      font-size: 22px;
+      margin-top: 12px;
+      color: #ffffff;
+    }
+    p {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #cfc6ea;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    button, a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .primary {
+      background: #facc15;
+      color: #1b1430;
+    }
+    .secondary {
+      background: transparent;
+      color: #f4f1ff;
+      border-color: #4b3a78;
+    }
+    .status {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #a99ec9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #fb7185;
+      display: inline-block;
+    }
+    .dot.online { background: #34d399; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="brand">
+      <img src="/site-assets/img/icon-winter.webp" alt="Stargame Studio" onerror="this.style.display='none'" />
+      <span>Stargame Studio</span>
+    </div>
+    <div class="code">404</div>
+    <h1>You're offline right now</h1>
+    <p>
+      We couldn't reach Stargame Studio because your internet connection dropped before this page refreshed.
+      Reconnect to Wi-Fi or mobile data and try again.
+    </p>
+    <div class="actions">
+      <button type="button" class="primary" onclick="location.reload()">Try again</button>
+      <a href="/" class="secondary">Back to home</a>
+    </div>
+    <div class="status">
+      <span id="dot" class="dot"></span>
+      <span id="status-text">Waiting for your connection to come back…</span>
+    </div>
+  </main>
+  <script>
+    function syncStatus() {
+      const online = navigator.onLine;
+      const dot = document.getElementById("dot");
+      const txt = document.getElementById("status-text");
+      if (online) {
+        dot.classList.add("online");
+        txt.textContent = "Back online! Refreshing now…";
+        setTimeout(() => location.reload(), 900);
+      } else {
+        dot.classList.remove("online");
+        txt.textContent = "Waiting for your connection to come back…";
+      }
+    }
+    window.addEventListener("online", syncStatus);
+    window.addEventListener("offline", syncStatus);
+    syncStatus();
+  </script>
+</body>
+</html>

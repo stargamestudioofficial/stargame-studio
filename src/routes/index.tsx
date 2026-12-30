@@ -69,7 +69,7 @@ function HomePage() {
 
       {/* Concrete studio cards */}
       <section className="mt-8 grid gap-4 text-left sm:grid-cols-3">
-        <div className="rounded-xl border border-border bg-card p-6">
+        <div className="rounded-xl bg-white/[0.04] p-6 backdrop-blur-md border border-white/10">
           <h2 className="sg-display text-lg text-primary">{t("home.card1Title", "Commissions")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {t(
@@ -78,7 +78,7 @@ function HomePage() {
             )}
           </p>
         </div>
-        <div className="rounded-xl border border-border bg-card p-6">
+        <div className="rounded-xl bg-white/[0.04] p-6 backdrop-blur-md border border-white/10">
           <h2 className="sg-display text-lg text-primary">{t("home.card2Title", "Our Games")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {t(
@@ -87,7 +87,7 @@ function HomePage() {
             )}
           </p>
         </div>
-        <div className="rounded-xl border border-border bg-card p-6">
+        <div className="rounded-xl bg-white/[0.04] p-6 backdrop-blur-md border border-white/10">
           <h2 className="sg-display text-lg text-primary">{t("home.card3Title", "100% Man-Made Art")}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {t(
@@ -101,7 +101,7 @@ function HomePage() {
       <PricingSection />
 
       {/* Simple 3-step ordering guide */}
-      <section className="mt-8 rounded-2xl border border-border bg-card p-6 text-left">
+      <section className="mt-8 border-t border-white/10 pt-8 text-left">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="sg-display text-xl text-primary">{t("home.howOrderTitle", "How Ordering Works (3 Easy Steps)")}</h2>
           <span className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400">
@@ -158,7 +158,7 @@ function HomePage() {
       </section>
 
       {/* Animations highlight */}
-      <section className="mt-10 rounded-2xl border border-border bg-card p-6 text-left">
+      <section className="mt-10 border-t border-white/10 pt-8 text-left">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-primary">
@@ -194,7 +194,7 @@ function HomePage() {
       </section>
 
       {/* Official Social Media & Content Hub */}
-      <section className="mt-10 rounded-2xl border border-border bg-card p-6 text-left">
+      <section className="mt-10 border-t border-white/10 pt-8 text-left">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <h2 className="sg-display text-2xl text-primary">{t("home.socialsTitle", "Follow Our Content Everywhere")}</h2>

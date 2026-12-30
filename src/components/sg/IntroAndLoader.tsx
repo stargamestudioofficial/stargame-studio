@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useStudioIcon } from "@/lib/season";
 
 /**
- * Lightweight SG Logo route-change loader (intro animation completely removed
- * while the custom Figma intro is being created).
+ * Instagram-style shimmer skeleton loader on route switches.
  * Starts FALSE on initial render so it never blocks first paint.
  */
 export function IntroAndLoader({ routeKey }: { routeKey: string; isHome?: boolean }) {
@@ -49,17 +48,30 @@ export function IntroAndLoader({ routeKey }: { routeKey: string; isHome?: boolea
   return (
     <div
       onClick={() => setPageLoading(false)}
-      className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-4 bg-[#120d22]/90 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#120d22]/85 px-4 backdrop-blur-md"
       role="status"
       aria-live="polite"
       aria-label="Loading Stargame Studio"
     >
-      <img
-        src={iconSrc}
-        alt="Stargame Studio Logo"
-        className="h-16 w-16 animate-pulse rounded-full border-2 border-primary shadow-[0_0_28px_rgba(250,204,21,0.45)] object-cover sm:h-20 sm:w-20"
-      />
-      <p className="sg-display text-sm text-primary">Loading Stargame Studio...</p>
+      <div className="w-full max-w-3xl space-y-5">
+        <div className="flex items-center gap-3">
+          <img
+            src={iconSrc}
+            alt="Stargame Studio Logo"
+            className="h-10 w-10 rounded-full border border-primary/60 object-cover"
+          />
+          <div className="space-y-2 flex-1">
+            <div className="sg-skeleton h-4 w-44 rounded-lg" />
+            <div className="sg-skeleton h-3 w-28 rounded-lg" />
+          </div>
+        </div>
+        <div className="sg-skeleton aspect-[3/1] w-full rounded-2xl" />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="sg-skeleton h-28 rounded-2xl" />
+          <div className="sg-skeleton h-28 rounded-2xl" />
+          <div className="sg-skeleton h-28 rounded-2xl" />
+        </div>
+      </div>
     </div>
   );
 }

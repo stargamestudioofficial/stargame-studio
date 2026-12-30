@@ -284,3 +284,65 @@ html.sg-high-contrast .sg-device-bg {
   background-color: #000 !important;
 }
 html.sg-high-contrast .sg-device-bg::after { display: none; }
+
+
+/* =====================================================
+   Stargame Studio v19 — Custom PC Cursors, Shimmer Skeleton & Frosted Blend
+   ===================================================== */
+
+/* Custom pixel mouse cursors (desktop / fine-pointer devices only) */
+@media (pointer: fine) {
+  html, body {
+    cursor: url("/site-assets/cursors/cursor-default.png") 4 2, auto;
+  }
+  a, button, [role="button"], select, summary, input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], label[for] {
+    cursor: url("/site-assets/cursors/cursor-pointer.png") 6 2, pointer;
+  }
+  a:active, button:active, [role="button"]:active, input[type="submit"]:active, input[type="button"]:active {
+    cursor: url("/site-assets/cursors/cursor-click.png") 6 2, pointer;
+  }
+}
+
+/* Smooth frosted-glass section blend (replaces heavy stacked borders) */
+.sg-blend {
+  background: color-mix(in oklab, var(--background) 38%, transparent);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Instagram-style shiny shimmer skeleton loader */
+@keyframes sg-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.sg-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: sg-shimmer 1.35s ease-in-out infinite;
+}
+
+/* Subtle button hover lift, glow & tactile click feedback */
+button, a.rounded-lg, a.rounded-md, a.rounded-full {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 180ms ease,
+              border-color 180ms ease,
+              background-color 180ms ease,
+              opacity 160ms ease;
+}
+button:hover:not(:disabled), a.rounded-lg:hover, a.rounded-md:hover {
+  transform: translateY(-1px);
+}
+button:active:not(:disabled), a.rounded-lg:active, a.rounded-md:active {
+  transform: translateY(0) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-skeleton { animation: none; }
+  button:hover, button:active, a:hover, a:active { transform: none !important; }
+}
