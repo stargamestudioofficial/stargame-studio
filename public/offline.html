@@ -122,7 +122,7 @@
     </p>
     <div class="actions">
       <button type="button" class="primary" onclick="location.reload()">Try again</button>
-      <a href="/" class="secondary">Back to home</a>
+      <a href="/" class="secondary" onclick="event.preventDefault(); window.location.assign('/');">Back to home</a>
     </div>
     <div class="status">
       <span id="dot" class="dot"></span>

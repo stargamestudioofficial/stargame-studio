@@ -390,3 +390,12 @@ body {
 .sg-open-canvas textarea {
   text-shadow: none;
 }
+
+/* Keep dark text inside yellow/light buttons clean (subtle light edge, no thick black outline) */
+.sg-open-canvas .bg-primary,
+.sg-open-canvas .bg-yellow-400,
+.sg-open-canvas .text-primary-foreground,
+.sg-open-canvas a.bg-primary,
+.sg-open-canvas button.bg-primary {
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.55) !important;
+}

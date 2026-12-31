@@ -1,24 +1,32 @@
 # Stargame Studio
 
-Imported website: https://sites.google.com/view/stargame-studio/home
+This is the new home for **Stargame Studio (SG Studio)**, rebuilt to replace our old Google Site ([sgstudio.dpdns.org](https://sgstudio.dpdns.org)).
 
-This project was built with [Lovable](https://lovable.dev).
+Lionel and Gemini worked together on the website code to redesign and clean up the old site. Every piece of art, graphic design, character sheet, icon, banner, and animation featured on the site is **100% natural and human-made** by real artists. Zero AI art is used anywhere in our studio work.
 
-## Build with Lovable
+## What We Do
+- Custom graphic design and hand-drawn art for any project
+- Character sheets, icons, logos, thumbnails, banners, PFPs, badges, and certificates
+- 2D games, music, and animations coming soon
+- Roblox clothing, accessories, and 3D games occasionally on a slower schedule
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/929aefed-837a-4faa-8f3c-b5654349b68d).
+70% of every commission goes straight to the artist, and 30% keeps SG Studio staff and upcoming projects running.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Team
+- **Lionel (@ironlion390), Founder:** Creates and delegates tasks, handles non-art projects, and leads education, training, growth, ideas, HR, and analysis. Reviews legal matters and sets or approves studio rules.
+- **Damian (@niamaru87), Co-Founder:** Oversees operations, collaborations, partnerships, cybersecurity, planning, finance, public relations, legal affairs, and nearly everything behind the scenes. Mainly handles 2D clothing.
+- **Charlie (@peachu.dev), Co-Founder:** Leads the art department, handles community management, and helps out across other areas of the studio.
 
-## Development
+## Running It Locally
+You'll need Node.js and npm installed:
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
+git clone https://github.com/stargamestudioofficial/stargame-studio.git
+cd stargame-studio
+npm install
 npm run dev
 ```
+
+## Contact
+- Email: stargamestudioofficial@gmail.com
+- Support: support.sgstudio@gmail.com

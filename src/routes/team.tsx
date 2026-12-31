@@ -21,7 +21,7 @@ const TEAM_MEMBERS = [
     roleKey: "team.role.founder",
     roleFallback: "Founder",
     avatar: "/site-assets/team/lionel.webp",
-    note: "Leads studio direction, client commissions, and upcoming 2D game concepts.",
+    note: "Creates and delegates tasks, handles non-art projects, and leads education, training, growth, ideas, HR, and analysis. Also checks that legal details are handled properly and sets or approves studio rules.",
   },
   {
     name: "Damian",
@@ -29,7 +29,7 @@ const TEAM_MEMBERS = [
     roleKey: "team.role.cofounder",
     roleFallback: "Co-Founder",
     avatar: "/site-assets/team/damian.webp",
-    note: "Co-leads Stargame Studio operations, community management, and creative projects.",
+    note: "Oversees operations, collaborations, partnerships, cybersecurity, planning, finance, public relations, legal affairs, and nearly everything behind the scenes. Mainly handles 2D clothing.",
   },
   {
     name: "Charlie",
@@ -37,7 +37,7 @@ const TEAM_MEMBERS = [
     roleKey: "team.role.cofounder",
     roleFallback: "Co-Founder",
     avatar: "/site-assets/team/admin-default.webp",
-    note: "Co-Founder supporting studio development and international projects. Using default SG Admin icon until a personal avatar is added.",
+    note: "Leads the art department, handles community management, and helps out across other areas of the studio. Using the default SG Admin icon until a personal avatar is added.",
   },
 ];
 
