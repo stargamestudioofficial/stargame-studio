@@ -9,9 +9,9 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      metaTitle: "Stargame Studio (SG Studio), Roblox Games, Music, UGCs & Human-Made Art",
+      metaTitle: "Stargame Studio (SG Studio), Art Studio & Graphic Design",
       description:
-        "Stargame Studio (SG Studio) is an independent game and creative agency managed from Trinidad & Tobago and the Netherlands. 100% human-made art, flyers, 5K medals, banners, original music, Roblox UGCs, and games.",
+        "Stargame Studio (SG Studio) is an independent art studio creating 100% human-made art and graphic designs for anything you need, with 2D games, music, and animations coming soon. Roblox 2D clothing, accessories, and 3D games are occasionally available on a slower schedule. Hire our designer for custom work.",
       path: "/",
       jsonLd: [ORG_LD, WEBSITE_LD, SERVICE_LD, FAQ_LD],
     }),
@@ -27,12 +27,12 @@ function HomePage() {
       {/* Left-aligned hero, no pill above headline, one main button, 4-point spacing */}
       <section className="max-w-2xl text-left">
         <h1 className="sg-display text-3xl leading-snug text-primary sm:text-5xl">
-          {t("home.heroHeadline", "We make Roblox games, music, UGCs, and hand-drawn art.")}
+          {t("home.heroHeadline", "We're an independent art studio for custom graphic design and hand-drawn art.")}
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+        <p className="mt-4 text-sm leading-relaxed text-foreground/85 sm:text-base">
           {t(
             "home.heroSubtitle",
-            "Stargame Studio is run by Lionel in Trinidad & Tobago, Damian in the Netherlands, and Charlie in Poland. Look through our art, animations, and games, or order custom graphics and music made to fit your budget.",
+            "We run internationally as an independent art studio creating 100% human-made art and graphic designs for anything you need, with 2D games, music, and animations coming soon. Hire our designer for custom work. Roblox clothing, accessories, and 3D games run on a slower schedule.",
           )}
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-6">
@@ -45,14 +45,7 @@ function HomePage() {
           <Link to="/artwork" className="text-sm font-semibold text-foreground hover:text-primary hover:underline">
             {t("home.browseArt", "Browse all artwork →")}
           </Link>
-          <a
-            href={STUDIO.robloxUgcUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-semibold text-muted-foreground hover:text-primary hover:underline"
-          >
-            Roblox UGCs
-          </a>
+
         </div>
       </section>
 
@@ -67,35 +60,17 @@ function HomePage() {
         />
       </div>
 
-      {/* Concrete studio cards */}
-      <section className="mt-8 grid gap-4 text-left sm:grid-cols-3">
-        <div className="rounded-xl bg-white/[0.04] p-6 backdrop-blur-md border border-white/10">
-          <h2 className="sg-display text-lg text-primary">{t("home.card1Title", "Commissions")}</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t(
-              "home.card1Body",
-              "Small designs & PFPs from US$5, character sheets from US$15 (+$6 extra), icons & banners from US$20 (+$4 detail), certificates US$100. 70% goes to the artist.",
-            )}
-          </p>
-        </div>
-        <div className="rounded-xl bg-white/[0.04] p-6 backdrop-blur-md border border-white/10">
-          <h2 className="sg-display text-lg text-primary">{t("home.card2Title", "Our Games")}</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t(
-              "home.card2Body",
-              "Starry Simulator (playable on Roblox), StarCity, The Outbreak, and Savior, with our own original characters, art, and music.",
-            )}
-          </p>
-        </div>
-        <div className="rounded-xl bg-white/[0.04] p-6 backdrop-blur-md border border-white/10">
-          <h2 className="sg-display text-lg text-primary">{t("home.card3Title", "100% Man-Made Art")}</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t(
-              "home.card3Body",
-              "Every drawing, banner, 5K medal, and song is made by real people, never AI. Only the website code used AI help.",
-            )}
-          </p>
-        </div>
+      {/* Merged studio overview (one clean, borderless block) */}
+      <section className="mt-10 max-w-3xl text-left">
+        <h2 className="sg-display text-2xl text-primary">
+          {t("home.overviewTitle", "What We Do at Stargame Studio")}
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-foreground/95 sm:text-base">
+          {t(
+            "home.overviewBody",
+            "Our main focus is hand-drawn art and graphic design for anything you need, with 2D games, music, and animations coming soon. Roblox clothing, accessories, and 3D games are occasionally available on a slower schedule. Small designs and PFPs are $5, character sheets start at $15 (+$6 extra), icons and banners start at $20 (+$4 for extra details), and custom certificates are $100. 70% goes straight to the artist. Every drawing, banner, medal, and song is made by real people, never AI. Only the website code used AI help.",
+          )}
+        </p>
       </section>
 
       <PricingSection />
@@ -112,7 +87,7 @@ function HomePage() {
           <div>
             <strong className="text-foreground">{t("home.step1Title", "1. Pick what you need")}</strong>
             <p className="mt-1 text-xs text-muted-foreground">
-              {t("home.step1Body", "Flyer, 5K medal, banner, logo, Roblox UGC, character art, or original music.")}
+              {t("home.step1Body", "Custom art, flyers, logos, banners, PFPs, character sheets, certificates, or upcoming 2D game & music work.")}
             </p>
           </div>
           <div>
@@ -193,6 +168,48 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Meet the Team (borderless, ZZZ-style) */}
+      <section className="mt-14 border-t border-white/10 pt-10 text-left">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div>
+            <h2 className="sg-display text-2xl text-primary">
+              {t("team.title", "Meet the Team")}
+            </h2>
+            <p className="mt-1 text-sm text-foreground/75">
+              {t("team.homeNote", "An independent international team. More artists will be featured over time.")}
+            </p>
+          </div>
+          <Link to="/team" className="text-sm font-semibold text-primary hover:underline">
+            {t("team.viewAll", "Open Meet the Team →")}
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-8 sm:grid-cols-3">
+          {[
+            { name: "Lionel", role: "Founder", handle: "@ironlion390", avatar: "/site-assets/team/lionel.webp" },
+            { name: "Damian", role: "Co-Founder", handle: "@niamaru87", avatar: "/site-assets/team/damian.webp" },
+            { name: "Charlie", role: "Co-Founder", handle: "@peachu.dev", avatar: "/site-assets/team/admin-default.webp" },
+          ].map((m) => (
+            <div key={m.handle} className="flex items-center gap-4">
+              <img
+                src={m.avatar}
+                alt={`${m.name}, ${m.role}`}
+                className="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-primary/50 shadow-[0_6px_22px_rgba(0,0,0,0.6)]"
+                loading="lazy"
+              />
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                  {m.role}
+                </p>
+                <p className="sg-display text-lg text-foreground">
+                  {m.name}
+                </p>
+                <p className="text-xs text-muted-foreground">{m.handle}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Official Social Media & Content Hub */}
       <section className="mt-10 border-t border-white/10 pt-8 text-left">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -216,7 +233,7 @@ function HomePage() {
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl border border-border bg-background/70 p-4 transition-colors hover:border-primary"
+              className="group py-2 transition-colors hover:text-primary"
             >
               <p className="text-sm font-bold text-foreground group-hover:text-primary">{s.name}</p>
               <p className="mt-1 truncate text-xs text-muted-foreground">{s.handle}</p>

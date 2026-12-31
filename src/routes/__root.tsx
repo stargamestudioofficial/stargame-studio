@@ -86,11 +86,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#161128" },
-      { title: "Stargame Studio (SG), Human-Made Art, Roblox UGC & Affordable Design" },
+      { title: "Stargame Studio (SG Studio) | Art Studio & Graphic Design" },
       {
         name: "description",
         content:
-          "Stargame Studio (SG / SG Studio) from Trinidad and Tobago: affordable human-made art, flyers, 5K medals, Roblox UGC & 2D clothing from US$5–$10.",
+          "Stargame Studio (SG Studio) is an independent art studio creating 100% human-made art and graphic designs for anything you need, with 2D games, music, and animations coming soon. Roblox 2D clothing, accessories, and 3D games are occasionally available on a slower schedule. Hire our designer for custom work.",
       },
       { name: "author", content: "Stargame Studio" },
       { property: "og:site_name", content: "Stargame Studio" },

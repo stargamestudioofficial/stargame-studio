@@ -4,9 +4,8 @@
 // displayed publicly to ALL visitors on every device and browser.
 // Without those env vars, the app gracefully falls back to browser localStorage.
 
-const env = (typeof import.meta !== "undefined" ? (import.meta as any).env : {}) || {};
-const SUPABASE_URL: string = (env.VITE_SUPABASE_URL || "").replace(/\/+$/, "");
-const SUPABASE_ANON_KEY: string = env.VITE_SUPABASE_ANON_KEY || "";
+const SUPABASE_URL: string = (import.meta.env.VITE_SUPABASE_URL || "").trim().replace(/\/+$/, "");
+const SUPABASE_ANON_KEY: string = (import.meta.env.VITE_SUPABASE_ANON_KEY || "").trim();
 
 export function isPublicStoreConfigured(): boolean {
   return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);

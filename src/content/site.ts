@@ -17,11 +17,11 @@ export const STUDIO = {
   alt: ["SG Studio", "SG", "Stargame", "Stargame Studios"],
   country: "International",
   regions: ["Trinidad and Tobago", "Netherlands", "Poland (Co-Founder)"],
-  tagline: "International creative and game studio: 100% human-made art, music, Roblox games, UGCs, and budget-friendly design.",
+  tagline: "Stargame Studio (SG Studio) is an independent art studio creating 100% human-made art and graphic designs for anything you need, with 2D games, music, and animations coming soon. Roblox 2D clothing, accessories, and 3D games are occasionally available on a slower schedule. Hire our designer for custom work.",
   leadership: [
-    { name: "Lionel", handle: "ironlion390", role: "Founder", country: "Trinidad and Tobago" },
-    { name: "Damian", handle: "niamaru87", role: "Co-Founder", country: "Netherlands" },
-    { name: "Charlie", handle: "peachu.dev", role: "Co-Founder #2", country: "Poland" },
+    { name: "Lionel", handle: "ironlion390", role: "Founder", country: "International", avatar: "/site-assets/team/lionel.webp" },
+    { name: "Damian", handle: "niamaru87", role: "Co-Founder", country: "International", avatar: "/site-assets/team/damian.webp" },
+    { name: "Charlie", handle: "peachu.dev", role: "Co-Founder", country: "International", avatar: "/site-assets/team/admin-default.webp" },
     { name: "Mariel", handle: "SGS Design Dept", role: "Chief Designer", country: "International" },
   ],
   discord: [
@@ -635,6 +635,7 @@ export const NAV = [
   { to: "/artwork", labelKey: "nav.artwork", label: "Artwork" },
   { to: "/animations", labelKey: "nav.animations", label: "Animations" },
   { to: "/services", labelKey: "nav.services", label: "Services" },
+  { to: "/team", labelKey: "nav.team", label: "Meet the Team" },
   { to: "/roles", labelKey: "nav.roles", label: "Roles & Pay" },
   { to: "/apply", labelKey: "nav.apply", label: "Apply" },
   { to: "/feed", labelKey: "nav.feed", label: "Feed" },
@@ -707,7 +708,7 @@ export const ORG_LD = {
   logo: absUrl(STUDIO_ASSETS.logo.src),
   image: absUrl(STUDIO_ASSETS.mainBanner.src),
   description:
-    "Independent art, graphic design, Roblox UGC, and creative tech studio managed across Trinidad & Tobago and the Netherlands. Affordable human-made commissions from US$5–$10. Zero AI art.",
+    "Stargame Studio (SG Studio) is an independent art studio creating 100% human-made art and graphic designs for anything you need, with 2D games, music, and animations coming soon. Roblox 2D clothing, accessories, and 3D games are occasionally available on a slower schedule. Hire our designer for custom work.",
   founders: [
     { "@type": "Person", name: "Lionel (ironlion390)", nationality: "Trinidad and Tobago" },
     { "@type": "Person", name: "Damian (niamaru87)", nationality: "Netherlands" },
@@ -716,6 +717,7 @@ export const ORG_LD = {
   address: [
     { "@type": "PostalAddress", addressCountry: "TT" },
     { "@type": "PostalAddress", addressCountry: "NL" },
+    { "@type": "PostalAddress", addressCountry: "PL" },
   ],
   areaServed: "Worldwide",
   email: STUDIO.email,
@@ -770,14 +772,14 @@ export const SERVICE_LD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${absUrl("/services")}#service`,
-  name: `${STUDIO.name} Commissions & Game Dev`,
+  name: `${STUDIO.name}, Art & Graphic Design Commissions`,
   url: absUrl("/services"),
   provider: { "@id": `${absUrl("/")}#organization` },
   areaServed: "Worldwide",
   availableLanguage: ["English", "Spanish", "French", "Portuguese", "German", "Russian", "Japanese", "Korean", "Chinese", "Arabic", "Hindi", "Tagalog"],
-  priceRange: "US$5 - US$10+ (400 - 800+ Robux)",
+  priceRange: "US$5 - US$100+ (USD, EUR, TTD, PHP, GBP, Robux)",
   description:
-    "100% human-made graphic design, flyers, 5K finisher medals, original music, 2D animation, Roblox UGCs, and PC/Roblox game development.",
+    "100% human-made art and graphic design for any project, with future 2D games, music, and animations. Roblox 2D clothing, accessories, and 3D games occasionally available.",
 };
 
 export const ART_BG = [

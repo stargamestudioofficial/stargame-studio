@@ -25,6 +25,7 @@ const EN: Dict = {
   "nav.home": "Home",
   "nav.about": "About",
   "nav.services": "Services",
+  "nav.team": "Meet the Team",
   "nav.artists": "Artists",
   "nav.investors": "Investors",
   "nav.education": "Education",
@@ -47,7 +48,7 @@ const EN: Dict = {
 
   "home.heroBadge": "100% Human-Crafted · Zero AI Art",
   "home.heroTitle": "Stargame Studio",
-  "home.heroSubtitle": "Independent art, design, and game studio based in Trinidad and Tobago. We create Roblox games, UGC accessories, 2D clothing, flyers, event medals, and custom illustrations for clients worldwide.",
+  "home.heroSubtitle": "We run internationally as an independent art studio creating 100% human-made art and graphic designs for anything you need, with 2D games, music, and animations coming soon. Hire our designer for custom work. Roblox clothing, accessories, and 3D games run on a slower schedule.",
   "home.exploreServices": "Explore Services",
   "home.startCommission": "Start a Commission",
   "home.aboutHeading": "Built by Real Artists in Trinidad and Tobago",
@@ -113,7 +114,7 @@ const EN: Dict = {
   "nav.inbox": "Inbox",
   "nav.legal": "Legal",
   "nav.signIn": "Sign In",
-  "home.heroHeadline": "We make Roblox games, music, UGCs, and hand-drawn art.",
+  "home.heroHeadline": "We're an independent art studio for custom graphic design and hand-drawn art.",
   "home.browseArt": "Browse all artwork →",
   "home.card1Title": "Commissions",
   "home.card1Body": "Small designs & PFPs from US$5, character sheets from US$15 (+$6 extra), icons & banners from US$20 (+$4 detail), certificates US$100. 70% goes to the artist.",
@@ -124,7 +125,7 @@ const EN: Dict = {
   "home.howOrderTitle": "How Ordering Works (3 Easy Steps)",
   "home.commissionsOpen": "Commissions Open Worldwide",
   "home.step1Title": "1. Pick what you need",
-  "home.step1Body": "Flyer, 5K medal, banner, logo, Roblox UGC, character art, or original music.",
+  "home.step1Body": "Custom art, flyers, logos, banners, PFPs, character sheets, certificates, or upcoming 2D game & music work.",
   "home.step2Title": "2. Tell us your idea & budget",
   "home.step2Body": "Send your email and Discord or WhatsApp on the Commission page. We fit your budget in any country.",
   "home.step3Title": "3. Approve the sketch & get files",
@@ -139,7 +140,7 @@ const EN: Dict = {
   "offline.body": "Keeping this page on until a refresh or reconnection happens.",
   "offline.reconnectedTitle": "Back online",
   "offline.reconnectedBody": "Your connection is back. Everything is synced again.",
-  "pricing.subtitle": "Pick your currency to preview rates. Every design is 100% human-made — 70% goes directly to the artist and 30% supports SG Studio staff and upcoming projects.",
+  "pricing.subtitle": "Pick your currency to preview rates. Every design is 100% human-made, 70% goes directly to the artist and 30% supports SG Studio staff and upcoming projects.",
   "pricing.selectCurrency": "Select currency",
   "pricing.from": "from",
   "pricing.unit.sheet": "per sheet",
@@ -591,7 +592,7 @@ const TRANSLATIONS: Record<LangCode, Partial<Dict>> = {
     "nav.inbox": "Входящие",
     "nav.legal": "Право",
     "nav.signIn": "Войти",
-    "home.heroHeadline": "Мы делаем игры Roblox, музыку, UGC и ручной арт.",
+    "home.heroHeadline": "Мы, независимая арт-студия графического дизайна и ручного арта.",
     "home.browseArt": "Смотреть все арты →",
     "home.card1Title": "Заказы",
     "home.card2Title": "Наши игры",
@@ -1076,11 +1077,97 @@ function readStoredLang(): LangCode {
   return detectBrowserLang();
 }
 
+function setGoogTransCookie(lang: LangCode) {
+  try {
+    const host = window.location.hostname;
+    if (lang === "en") {
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${host}`;
+      if (host.includes(".")) {
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.${host}`;
+      }
+      return;
+    }
+    const val = `/en/${lang}`;
+    const maxAge = 60 * 60 * 24 * 365;
+    document.cookie = `googtrans=${val}; max-age=${maxAge}; path=/; SameSite=Lax`;
+    document.cookie = `googtrans=${val}; max-age=${maxAge}; path=/; domain=${host}; SameSite=Lax`;
+    if (host.includes(".")) {
+      document.cookie = `googtrans=${val}; max-age=${maxAge}; path=/; domain=.${host}; SameSite=Lax`;
+    }
+  } catch {
+    // Ignore cookie errors in sandboxed iframes
+  }
+}
+
+function triggerGoogleTranslate(lang: LangCode) {
+  try {
+    if (typeof window === "undefined") return;
+    if (lang === "en") return;
+
+    // Ensure hidden mount node exists
+    let mount = document.getElementById("sg_gt_mount");
+    if (!mount) {
+      mount = document.createElement("div");
+      mount.id = "sg_gt_mount";
+      mount.style.display = "none";
+      document.body.appendChild(mount);
+    }
+
+    const applyCombo = () => {
+      const sel = document.querySelector<HTMLSelectElement>(".goog-te-combo");
+      if (!sel) return false;
+      if (sel.value !== lang) {
+        sel.value = lang;
+        sel.dispatchEvent(new Event("change"));
+      }
+      return true;
+    };
+
+    if (applyCombo()) return;
+
+    (window as any).sgGoogleTranslateInit = () => {
+      try {
+        const google = (window as any).google;
+        if (google?.translate?.TranslateElement) {
+          new google.translate.TranslateElement(
+            {
+              pageLanguage: "en",
+              includedLanguages: LANGS.map((l) => l.code).join(","),
+              autoDisplay: false,
+            },
+            "sg_gt_mount",
+          );
+          setTimeout(applyCombo, 250);
+          setTimeout(applyCombo, 900);
+        }
+      } catch {
+        // Ignore widget errors
+      }
+    };
+
+    if (!document.getElementById("sg_gt_script")) {
+      const s = document.createElement("script");
+      s.id = "sg_gt_script";
+      s.async = true;
+      s.src = "https://translate.google.com/translate_a/element.js?cb=sgGoogleTranslateInit";
+      document.head.appendChild(s);
+    }
+  } catch {
+    // Ignore script errors offline
+  }
+}
+
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<LangCode>("en");
 
   useEffect(() => {
-    setLangState(readStoredLang());
+    const saved = readStoredLang();
+    setLangState(saved);
+    if (saved !== "en") {
+      setGoogTransCookie(saved);
+      triggerGoogleTranslate(saved);
+    }
   }, []);
 
   const dir = useMemo<"ltr" | "rtl">(() => {
@@ -1094,12 +1181,19 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [lang, dir]);
 
   const setLang = (next: LangCode) => {
+    const prev = lang;
     setLangState(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Ignore storage restrictions
     }
+    setGoogTransCookie(next);
+    if (next === "en" && prev !== "en") {
+      window.location.reload();
+      return;
+    }
+    triggerGoogleTranslate(next);
   };
 
   const value = useMemo<I18nContextValue>(() => {

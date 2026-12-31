@@ -25,6 +25,7 @@ import { Route as PayRouteImport } from './routes/pay'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RolesRouteImport } from './routes/roles'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as WhyHumanArtRouteImport } from './routes/why-human-art'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
@@ -49,6 +50,7 @@ const PayRoute = PayRouteImport.update({ id: '/pay', path: '/pay', getParentRout
 const ProfileRoute = ProfileRouteImport.update({ id: '/profile', path: '/profile', getParentRoute: () => rootRouteImport } as any)
 const RolesRoute = RolesRouteImport.update({ id: '/roles', path: '/roles', getParentRoute: () => rootRouteImport } as any)
 const StoreRoute = StoreRouteImport.update({ id: '/store', path: '/store', getParentRoute: () => rootRouteImport } as any)
+const TeamRoute = TeamRouteImport.update({ id: '/team', path: '/team', getParentRoute: () => rootRouteImport } as any)
 const WhyHumanArtRoute = WhyHumanArtRouteImport.update({ id: '/why-human-art', path: '/why-human-art', getParentRoute: () => rootRouteImport } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({ id: '/services/', path: '/services/', getParentRoute: () => rootRouteImport } as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({ id: '/services/$slug', path: '/services/$slug', getParentRoute: () => rootRouteImport } as any)
@@ -74,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/roles': typeof RolesRoute
   '/store': typeof StoreRoute
+  '/team': typeof TeamRoute
   '/why-human-art': typeof WhyHumanArtRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
@@ -100,6 +103,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/roles': typeof RolesRoute
   '/store': typeof StoreRoute
+  '/team': typeof TeamRoute
   '/why-human-art': typeof WhyHumanArtRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
@@ -127,6 +131,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/roles': typeof RolesRoute
   '/store': typeof StoreRoute
+  '/team': typeof TeamRoute
   '/why-human-art': typeof WhyHumanArtRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
@@ -134,10 +139,10 @@ export interface FileRoutesById {
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/animations' | '/announcements' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/why-human-art' | '/services/$slug' | '/services/'
+  fullPaths: '/' | '/about' | '/animations' | '/announcements' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/team' | '/why-human-art' | '/services/$slug' | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/animations' | '/announcements' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/why-human-art' | '/services/$slug' | '/services'
-  id: '__root__' | '/' | '/about' | '/animations' | '/announcements' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/why-human-art' | '/services/$slug' | '/services/'
+  to: '/' | '/about' | '/animations' | '/announcements' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/team' | '/why-human-art' | '/services/$slug' | '/services'
+  id: '__root__' | '/' | '/about' | '/animations' | '/announcements' | '/apply' | '/artists' | '/artwork' | '/auth' | '/bots' | '/commission' | '/education' | '/faq' | '/feed' | '/inbox' | '/investors' | '/legal' | '/pay' | '/profile' | '/roles' | '/store' | '/team' | '/why-human-art' | '/services/$slug' | '/services/'
   fileRoutesById: FileRoutesById
 }
 
@@ -189,6 +194,7 @@ declare module '@tanstack/react-router' {
     '/profile': { id: '/profile'; path: '/profile'; fullPath: '/profile'; preLoaderRoute: typeof ProfileRouteImport; parentRoute: typeof rootRouteImport }
     '/roles': { id: '/roles'; path: '/roles'; fullPath: '/roles'; preLoaderRoute: typeof RolesRouteImport; parentRoute: typeof rootRouteImport }
     '/store': { id: '/store'; path: '/store'; fullPath: '/store'; preLoaderRoute: typeof StoreRouteImport; parentRoute: typeof rootRouteImport }
+    '/team': { id: '/team'; path: '/team'; fullPath: '/team'; preLoaderRoute: typeof TeamRouteImport; parentRoute: typeof rootRouteImport }
     '/why-human-art': { id: '/why-human-art'; path: '/why-human-art'; fullPath: '/why-human-art'; preLoaderRoute: typeof WhyHumanArtRouteImport; parentRoute: typeof rootRouteImport }
     '/services/': { id: '/services/'; path: '/services'; fullPath: '/services/'; preLoaderRoute: typeof ServicesIndexRouteImport; parentRoute: typeof rootRouteImport }
     '/services/$slug': { id: '/services/$slug'; path: '/services/$slug'; fullPath: '/services/$slug'; preLoaderRoute: typeof ServicesSlugRouteImport; parentRoute: typeof rootRouteImport }
@@ -216,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   RolesRoute: RolesRoute,
   StoreRoute: StoreRoute,
+  TeamRoute: TeamRoute,
   WhyHumanArtRoute: WhyHumanArtRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ServicesSlugRoute: ServicesSlugRoute,

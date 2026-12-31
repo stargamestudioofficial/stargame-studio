@@ -259,9 +259,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </header>
 
       <main className="mx-auto w-full max-w-5xl px-3 py-8 sm:px-6 md:py-12">
-        <div className="rounded-2xl bg-background/35 p-4 backdrop-blur-md sm:p-7 md:p-10">
-          {children}
-        </div>
+        <div className="sg-open-canvas">{children}</div>
       </main>
       <SiteFooterNav />
     </div>
@@ -298,7 +296,7 @@ export function PageBody({ page }: { page: Page }) {
         {page.sections.map((section) => {
           const Icon = section.icon ? SECTION_ICONS[section.icon] : null;
           return (
-            <section key={section.heading} className="rounded-xl border border-border bg-card/80 p-5 sm:p-6">
+            <section key={section.heading} className="border-t border-white/10 pt-6">
               <div className="flex items-center gap-2.5">
                 {Icon && (
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
@@ -313,7 +311,7 @@ export function PageBody({ page }: { page: Page }) {
               {section.items && (
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {section.items.map((item) => (
-                    <li key={item.title} className="rounded-lg border border-border bg-background/70 p-4">
+                    <li key={item.title} className="py-2">
                       <p className="font-semibold text-foreground">{item.title}</p>
                       <p className="mt-1 text-sm text-muted-foreground">{item.text}</p>
                     </li>
@@ -355,7 +353,7 @@ export function PageBody({ page }: { page: Page }) {
       )}
 
       {page.cta && (
-        <section className="mt-10 rounded-xl border border-primary/40 bg-primary/10 p-6 text-center sm:p-8">
+        <section className="mt-12 border-t border-white/10 py-10 text-center">
           <h2 className="sg-display text-2xl text-primary">{t("cta.readyTitle")}</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-foreground/90 sm:text-base">{t("cta.readyBody")}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">

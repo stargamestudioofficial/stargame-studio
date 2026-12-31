@@ -346,3 +346,47 @@ button:active:not(:disabled), a.rounded-lg:active, a.rounded-md:active {
   .sg-skeleton { animation: none; }
   button:hover, button:active, a:hover, a:active { transform: none !important; }
 }
+
+/* ZZZ-style borderless typography sitting straight over background */
+
+
+/* Hide Google Translate top banner bar & ugly injected UI chrome */
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+}
+body {
+  top: 0 !important;
+  position: static !important;
+}
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Crisp black outline around borderless text instead of fuzzy shadows */
+.sg-open-canvas {
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0px  1px 0 #000,
+     0px -1px 0 #000,
+     1px  0px 0 #000,
+    -1px  0px 0 #000;
+}
+.sg-open-canvas button,
+.sg-open-canvas input,
+.sg-open-canvas select,
+.sg-open-canvas textarea {
+  text-shadow: none;
+}

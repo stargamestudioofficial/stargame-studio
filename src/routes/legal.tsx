@@ -43,7 +43,7 @@ function LegalPage() {
         <section className="rounded-xl border border-border bg-card p-6 space-y-3">
           <h2 className="sg-display text-xl text-primary">Business Details &amp; Applicable Laws</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-            <li><strong>Studio Name:</strong> Stargame Studio (SG Studio), Independent Game &amp; Design Studio</li>
+            <li><strong>Studio Name:</strong> Stargame Studio (SG Studio), Independent Art &amp; Design Studio</li>
             <li><strong>Operating Regions:</strong> Managed from Trinidad &amp; Tobago (Founder: Lionel) and the Netherlands (Co-Founder: Damian), with Co-Founder Charlie in Poland.</li>
             <li><strong>Official Contact:</strong> <a href="mailto:stargamestudioofficial@gmail.com" className="text-primary underline">stargamestudioofficial@gmail.com</a></li>
             <li><strong>Applicable Privacy Laws:</strong> We align with the Trinidad &amp; Tobago Data Protection Act, EU/Netherlands GDPR, UK GDPR, California CCPA/CPRA, and US COPPA (strict 13+ minimum age; 16+ in the EU/EEA without parental consent).</li>
@@ -66,7 +66,6 @@ function LegalPage() {
           <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
             <li><strong>Commissions &amp; Refunds:</strong> Full refund is available before sketching/work begins. Once sketching starts, refunds are prorated based on work completed. Completed and approved custom digital artwork is non-refundable. Payments made via Robux are also subject to Roblox Corporation&apos;s Terms of Use.</li>
             <li><strong>Image Copyright &amp; DMCA:</strong> Every artwork belongs to Stargame Studio and/or its credited artist. Reselling, claiming as your own, or using studio artwork to train AI models without written permission is prohibited. For copyright or former artist attribution requests, email <a href="mailto:stargamestudioofficial@gmail.com" className="text-primary underline">stargamestudioofficial@gmail.com</a>.</li>
-            <li><strong>Independent Studio Disclaimer:</strong> Stargame Studio is not affiliated with, sponsored by, or endorsed by Roblox Corporation, Discord Inc., Meta, or Google LLC.</li>
             <li><strong>Photosensitivity Notice:</strong> Some studio animations (including the Willow Tree Multi-Project Trailer) contain flashing lights and are clearly labeled before playback.</li>
           </ul>
         </section>
